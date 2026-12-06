@@ -12,7 +12,7 @@ tags: ["建站", "Astro", "AI"]
 
 ## 0. 先把脚手架搭起来
 
-技术栈是 Astro 5 + TypeScript，样式主体用 SCSS，Tailwind 只保留 preflight，代码块用 expressive-code，OG 图用 astro-og-canvas 自动生成。
+需要 Node 20+、Git，以及一个空的 GitHub 仓库。技术栈是 Astro 5 + TypeScript，样式主体用 SCSS，Tailwind 只保留 preflight，代码块用 expressive-code，OG 图用 astro-og-canvas 自动生成。完整源码在 `https://github.com/TPDWo/TPDWo.github.io`，可以 clone 下来对照；但建议先自己从空项目搭一遍，不然只是复制，不知道每块为什么存在。
 
 ```bash
 npm create astro@latest astro-blog -- --template minimal
@@ -81,7 +81,7 @@ body {
 
 页头是纯文字站名 `Soon's Blog`，下面一行小字 `Tech · Images · Life`；导航四项：首页、目录、标签、关于；右边三个图标：搜索、视图、主题。
 
-搜索是构建时生成 `/search-index.json`，前端读进来做过滤，支持 `⌘K` 打开。
+搜索是构建时生成 `/search-index.json`，字段只有标题、摘要、标签、日期、链接；前端读进来做过滤，支持 `⌘K` 打开、上下键选择、回车进入。
 
 视图有三态：自动、桌面版、手机版。选桌面版时把 `meta viewport` 改成 `width=1200`，选手机版改成 `width=430` 并给 `html` 加 `view-mobile`，然后刷新。刷新前把 `scrollY` 写进 `sessionStorage`，`load` 之后再恢复，不然切完会跳回顶部。
 
@@ -93,6 +93,8 @@ var dark = mode === "dark" ||
   (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)
 if (dark) document.documentElement.classList.add("dark")
 ```
+
+主题切换不是硬切：支持 View Transitions 的浏览器会从点击位置做一个圆形扩散，不支持的退回 400ms 淡入，代码里还留了一个 420ms 的兜底，防止过渡被挂起时颜色不切换。
 
 ## 3. 文章页：把字收进 760
 
@@ -120,6 +122,22 @@ if (dark) document.documentElement.classList.add("dark")
 ```
 
 760px 大约一行 38–42 个汉字，17px 字号、1.9 行高，是长时间阅读比较舒服的比例。手机端降到 16.5px / 1.88，标题 27px。
+
+每篇文章的 frontmatter 只有这几个字段，`slug` 直接用文件名：
+
+```yaml
+---
+title: "文章标题"
+description: "一句话摘要，会进搜索结果和 OG 图"
+pubDate: 2026-12-06
+updatedDate: 2026-12-07   # 可选
+heroImage: "/images/covers/mac.jpg"
+ogImage: "/og/custom.png"  # 可选，不写就自动生成
+tags: ["建站", "Astro"]
+---
+```
+
+`src/content.config.ts` 用 `glob` 读 `src/content/posts/**/*.{md,mdx}`，`pubDate` 用 `z.coerce.date()`，所以写 `2026-12-06` 这种字符串也能解析。
 
 ## 4. 阅读进度：从右侧竖条到顶部胶囊
 
@@ -266,15 +284,15 @@ function paintBar(p) {
 }
 
 function onScroll() {
-  var h = document.documentElement.scrollHeight - innerHeight
-  paintBar(h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0)
+  var h = document.documentElement.scrollHeight - window.innerHeight
+  paintBar(h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0)
 }
 
 function barSeek(e) {
   var r = barRect()
   var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
-  var h = document.documentElement.scrollHeight - innerHeight
-  scrollTo({ top: ratio * h, behavior: "instant" })
+  var h = document.documentElement.scrollHeight - window.innerHeight
+  window.scrollTo({ top: ratio * h, behavior: "instant" })
   paintBar(ratio)
 }
 ```
@@ -344,7 +362,7 @@ npx astro check
 npm run build
 ```
 
-24 页构建通过，控制台零报错，提交 `4fe6d2d`。
+当时 24 页构建通过，控制台零报错，提交 `4fe6d2d`。
 
 ## 8. 清理：删掉 53 个包，留下 Tailwind
 
@@ -383,6 +401,8 @@ curl -s "https://api.github.com/repos/TPDWo/TPDWo.github.io/actions/runs?per_pag
 - 根路径 `/` 是不是 0 秒跳到 `/zh/`；
 - 文章页 `og:image` 是不是 `/og/{id}.png`。
 
+OG 图不是截图，是 `src/pages/og/[...route].ts` 里用 `OGImageRoute` 按标题现生成的：深青到近黑的渐变、头像当 logo、中文用 `public/fonts/hwmc.otf`。文章如果自己写了 `ogImage` 就用它的，不写才回退到自动生成。
+
 根路径这里说明一下：GitHub Pages 是静态托管，给不了真正的 301，所以输出的是一个 0 秒 meta refresh 加 canonical，这是它能做到的最干净的形式。
 
 ## 10. 如果你也想聊出一个站
@@ -405,6 +425,36 @@ curl -s "https://api.github.com/repos/TPDWo/TPDWo.github.io/actions/runs?per_pag
 - 手机 mixin（第 6 节）；
 - 内容 schema、OG、sitemap、robots；
 - 构建、预览、推送、等 Actions（第 9 节）。
+
+## 附录：这次用到的命令
+
+```bash
+# 安装依赖
+npm install
+
+# 本地开发（改样式时一直开着）
+npm run dev
+
+# 删掉旧文章：先确认自己在 src/content/posts 里
+rm src/content/posts/*.md
+
+# 构建前检查 + 构建（npm run build 本身就是这两条）
+npx astro check
+npm run build
+
+# 本地预览构建结果
+npx astro preview --port 4325
+
+# 提交
+git status
+git add src/content/posts
+git commit -m "描述这次改了什么"
+git push origin main
+
+# 看 GitHub Actions 是不是真的成功
+curl -s "https://api.github.com/repos/TPDWo/TPDWo.github.io/actions/runs?per_page=1" \
+  | python3 -c "import sys,json;r=json.load(sys.stdin)['workflow_runs'][0];print(r['head_sha'][:7],r['status'],r['conclusion'])"
+```
 
 ## 最后
 
