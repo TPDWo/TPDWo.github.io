@@ -88,7 +88,7 @@ const navItems = [
   </head>
 
   <body>
-    <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+    <div class="progress" id="progress" aria-hidden="true"><i></i><b></b></div>
 
     <div class="shell">
       <header class="site-header">
@@ -377,6 +377,7 @@ const navItems = [
         // 阅读进度
         var bar = document.getElementById("progress")
         var barFill = bar ? bar.firstElementChild : null
+        var barKnob = bar ? bar.querySelector("b") : null
         var article = document.querySelector(".prose-body")
         function onScroll() {
           var y = window.scrollY || window.pageYOffset
@@ -385,6 +386,7 @@ const navItems = [
           var h = document.documentElement.scrollHeight - window.innerHeight
           var p = h > 0 ? Math.min(1, y / h) : 0
           barFill.style.transform = "scaleX(" + p + ")"
+          if (barKnob) barKnob.style.left = p * 100 + "%"
         }
 
         // 顶部进度条可拖动
