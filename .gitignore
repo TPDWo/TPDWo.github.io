@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+.astro/
+
+# 系统和编辑器
+.DS_Store
+.vscode/
+.idea/
+
+# 环境变量
+.env
+.env.production
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

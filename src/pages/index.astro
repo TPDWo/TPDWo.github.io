@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title="首页">
+  <h1 class="page-title">最新文章</h1>
+
+  {posts.length === 0 ? (
+    <p style="color: var(--muted)">还没有文章，去 src/content/blog 里新建一个 .md 文件试试。</p>
+  ) : (
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <a class="post-link" href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          {post.data.description && <p class="post-desc">{post.data.description}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>
