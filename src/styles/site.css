@@ -15,10 +15,15 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 30px -24px rgba(0, 0, 0, 0.22);
   --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 50px -30px rgba(0, 0, 0, 0.3);
   /* 圆角刻度：外壳 / 大块 / 卡片 / 小件，按 4 的倍数递进 */
+  /* 圆角只有一档：所有容器 32，纸张 44（小元素受高度限制自然变成胶囊） */
   --radius-shell: 44px;
-  --radius: 26px;
-  --radius-lg: 34px;
-  --radius-sm: 14px;
+  --radius: 44px;
+  --radius-lg: 44px;
+  /* 正文里的代码块、目录条等内容型元素用小一档，避免被压成胶囊 */
+  --radius-sm: 20px;
+  /* 内边距统一，保证文字与四边等距 */
+  --pad-shell: 48px;
+  --pad-card: 36px;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
@@ -85,7 +90,7 @@ a {
 .shell {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 3.4vw, 44px);
+  padding: 0 var(--pad-shell);
   background: var(--paper);
   border-radius: var(--radius-shell);
   box-shadow:
@@ -124,7 +129,7 @@ html.dark .shell {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 44px 0 16px;
+  padding: var(--pad-shell) 0 18px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -263,7 +268,7 @@ html.dark .shell {
   white-space: nowrap;
   color: var(--paper);
   background: var(--text);
-  border-radius: 8px;
+  border-radius: var(--radius);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px);
@@ -446,7 +451,7 @@ html.dark .cover-ph.ph-4 {
 }
 
 .featured .body {
-  padding: 30px 30px 26px;
+  padding: var(--pad-card);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -500,7 +505,7 @@ html.dark .cover-ph.ph-4 {
 }
 
 .post-grid .card-wide .body {
-  padding: 22px 24px 24px;
+  padding: var(--pad-card);
 }
 
 .post-grid .card-wide .headline {
@@ -509,7 +514,7 @@ html.dark .cover-ph.ph-4 {
 }
 
 .post-grid .body {
-  padding: 18px 20px 20px;
+  padding: var(--pad-card);
 }
 
 .post-grid .headline {
@@ -822,19 +827,19 @@ html.dark .cover-ph.ph-4 {
 }
 
 .prose-body :not(pre) > code {
-  padding: 2px 6px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
   background: rgba(127, 127, 127, 0.13);
   font-size: 0.88em;
 }
 
 /* 代码块圆角 */
 .prose-body .expressive-code .frame {
-  border-radius: 16px !important;
+  border-radius: var(--radius-sm) !important;
 }
 
 .prose-body .expressive-code pre {
-  border-radius: 16px !important;
+  border-radius: var(--radius-sm) !important;
 }
 
 /* ---------- 文章侧边目录 ---------- */
@@ -981,9 +986,9 @@ html.dark .cover-ph.ph-4 {
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  padding: 12px 8px;
-  margin: 4px -8px 0;
-  border-radius: 10px;
+  padding: 12px 12px;
+  margin: 4px -12px 0;
+  border-radius: var(--radius-sm);
   transition: background-color 0.22s ease;
 }
 
@@ -1023,7 +1028,7 @@ html.dark .cover-ph.ph-4 {
 
 .post-nav a {
   display: block;
-  padding: 18px 20px;
+  padding: 28px var(--pad-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   transition:
@@ -1065,7 +1070,7 @@ html.dark .cover-ph.ph-4 {
 /* ---------- 页脚 ---------- */
 .site-footer {
   margin-top: 76px;
-  padding: 20px 0 44px;
+  padding: 20px 0 var(--pad-shell);
   border-top: 1px solid var(--line);
   font-size: 12px;
   color: var(--muted);
@@ -1164,7 +1169,7 @@ html.dark .cover-ph.ph-4 {
   margin: 0 auto;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--radius);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1211,7 +1216,7 @@ html.dark .cover-ph.ph-4 {
   font-size: 11px;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 2px 6px;
 }
 
@@ -1230,8 +1235,8 @@ html.dark .cover-ph.ph-4 {
 
 .search-item {
   display: block;
-  padding: 11px 14px;
-  border-radius: 12px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
   transition: background-color 0.15s ease;
 }
 
@@ -1403,17 +1408,25 @@ html.dark .cover-ph.ph-4 {
 }
 
 @media (max-width: 760px) {
+  :root {
+    --radius: 34px;
+    --radius-lg: 34px;
+    --radius-sm: 16px;
+    --pad-shell: 24px;
+    --pad-card: 24px;
+  }
+
   body {
     padding: 12px;
   }
 
   .shell {
     border-radius: 40px;
-    padding: 0 18px;
+    padding: 0 var(--pad-shell);
   }
 
   .site-header {
-    padding: 22px 0 14px;
+    padding: 30px 0 16px;
     align-items: flex-start;
     flex-wrap: wrap;
   }
@@ -1424,7 +1437,7 @@ html.dark .cover-ph.ph-4 {
   }
 
   .featured .body {
-    padding: 20px;
+    padding: var(--pad-card);
   }
 
   .featured .headline {
