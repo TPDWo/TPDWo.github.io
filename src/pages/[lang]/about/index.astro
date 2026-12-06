@@ -8,15 +8,25 @@ export function getStaticPaths() {
 ---
 
 <Page title="关于" description="关于我和这个博客">
-  <div class="page-narrow">
-  <article>
-    <header class="article-head">
-      <div class="eyebrow">About</div>
-      <h1 class="article-title">关于</h1>
-    </header>
-    <div class="prose-body">
-      <AboutContent />
-    </div>
-  </article>
+  <div class="article-layout">
+    <article>
+      <header class="article-head">
+        <div class="eyebrow">About</div>
+        <h1 class="article-title">关于</h1>
+      </header>
+      <div class="prose-body">
+        <AboutContent />
+      </div>
+    </article>
+
+    <aside class="toc about-rail">
+      <div class="toc-label">Colophon</div>
+      <div class="rail-list">
+        <div><dt>相机</dt><dd>Sony ZVE10</dd></div>
+        <div><dt>调色</dt><dd>DaVinci Resolve</dd></div>
+        <div><dt>写作</dt><dd>Markdown</dd></div>
+        <div><dt>更新</dt><dd>不定期</dd></div>
+      </div>
+    </aside>
   </div>
 </Page>

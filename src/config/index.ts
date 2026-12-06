@@ -7,7 +7,7 @@ const site = "https://tpdwo.github.io"
 export const common = {
   domain: site,
   meta: {
-    favicon: "/avatar.jpg",
+    favicon: "/favicon.svg",
     url: site,
   },
   googleAnalyticsId: "",
@@ -18,7 +18,6 @@ export const common = {
       link: "https://github.com/TPDWo",
     },
   ],
-  rss: true,
   navigation: {
     home: true,
     archive: true,

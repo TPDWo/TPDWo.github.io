@@ -134,6 +134,31 @@ html.dark .shell {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  color: #191a1c;
+  flex: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .brand-mark {
+  color: #f2f2f4;
+}
+
+.brand-mark text {
+  fill: var(--paper);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.brand-text {
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -591,6 +616,85 @@ html.dark .cover-ph.ph-4 {
   letter-spacing: 0.02em;
 }
 
+
+/* ---------- 索引行（无封面的文字条目） ---------- */
+.row-duo .cover {
+  aspect-ratio: auto !important;
+  flex: none;
+  height: 340px;
+}
+
+.row-duo .cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .row-duo .cover {
+    height: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .row-duo .cover {
+    height: 200px;
+  }
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 36px;
+  margin-top: 36px;
+}
+
+.tile {
+  display: block;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+  transition: opacity 0.25s ease;
+}
+
+.tile:hover {
+  opacity: 0.62;
+}
+
+.tile-index {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-title {
+  margin: 11px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  color: var(--text);
+}
+
+.tile-meta {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.tile-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 28px;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.tile-grid.four .tile-title {
+  font-size: 16px;
+}
+
 /* ---------- 目录 / 归档 ---------- */
 .year-block {
   margin-top: 36px;
@@ -678,8 +782,8 @@ html.dark .cover-ph.ph-4 {
 .article-layout {
   display: grid;
   grid-template-columns: minmax(0, 700px) 208px;
-  gap: 72px;
-  justify-content: center;
+  gap: 64px;
+  justify-content: space-between;
   padding-top: 6px;
 }
 
@@ -687,6 +791,30 @@ html.dark .cover-ph.ph-4 {
 .page-narrow {
   max-width: 720px;
   margin: 0 auto;
+}
+
+.rail-list {
+  margin: 14px 0 0;
+}
+
+.rail-list > div {
+  padding: 10px 0 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rail-list dt {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail-list dd {
+  margin: 5px 0 0;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
 }
 
 .article-head {
@@ -731,6 +859,13 @@ html.dark .cover-ph.ph-4 {
 
 .prose-body > * + * {
   margin-top: 1.45em;
+}
+
+.prose-body .lead {
+  font-size: 18px;
+  line-height: 1.72;
+  letter-spacing: -0.012em;
+  color: var(--text);
 }
 
 .prose-body > p:first-of-type {
@@ -1165,11 +1300,11 @@ html.dark .cover-ph.ph-4 {
 
 .search-panel {
   width: 100%;
-  max-width: 620px;
+  max-width: 600px;
   margin: 0 auto;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 30px;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1185,7 +1320,7 @@ html.dark .cover-ph.ph-4 {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 20px 24px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1223,11 +1358,11 @@ html.dark .cover-ph.ph-4 {
 .search-results {
   max-height: 52vh;
   overflow-y: auto;
-  padding: 8px;
+  padding: 8px 16px 16px;
 }
 
 .search-empty {
-  padding: 26px 14px;
+  padding: 30px 14px;
   text-align: center;
   font-size: 13px;
   color: var(--muted);
@@ -1235,8 +1370,8 @@ html.dark .cover-ph.ph-4 {
 
 .search-item {
   display: block;
-  padding: 11px 16px;
-  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  border-radius: 16px;
   transition: background-color 0.15s ease;
 }
 
@@ -1263,7 +1398,7 @@ html.dark .cover-ph.ph-4 {
 .search-foot {
   display: flex;
   gap: 16px;
-  padding: 10px 20px;
+  padding: 12px 24px 14px;
   border-top: 1px solid var(--line);
   font-size: 11px;
   color: var(--muted);
@@ -1390,6 +1525,12 @@ html.dark .cover-ph.ph-4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .tile-grid,
+  .tile-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
   .post-grid .card-wide {
     grid-column: auto;
   }
@@ -1448,6 +1589,17 @@ html.dark .cover-ph.ph-4 {
   .more-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .tile-grid,
+  .tile-grid.four {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 26px;
+  }
+
+  .tile-title,
+  .tile-grid.four .tile-title {
+    font-size: 16px;
   }
 
   .section-title {
