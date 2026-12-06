@@ -1550,8 +1550,16 @@ html.view-mobile .prose-body {
   line-height: 1.88;
 }
 
+html.view-mobile .related {
+  grid-template-columns: 1fr;
+}
+
 html.view-mobile .post-nav {
   grid-template-columns: 1fr;
+}
+
+html.view-mobile .post-nav .right {
+  text-align: left;
 }
 
 /* ---------- 响应式 ---------- */
