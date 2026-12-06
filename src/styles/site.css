@@ -236,12 +236,14 @@ html.dark .shell {
 }
 
 /* 深浅色切换：三态图标 */
-.theme-toggle {
+.theme-toggle,
+.view-toggle {
   position: relative;
   overflow: hidden;
 }
 
-.theme-toggle .icon {
+.theme-toggle .icon,
+.view-toggle .icon {
   position: absolute;
   inset: 0;
   display: grid;
@@ -253,12 +255,14 @@ html.dark .shell {
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.theme-toggle .icon.is-on {
+.theme-toggle .icon.is-on,
+.view-toggle .icon.is-on {
   opacity: 1;
   transform: rotate(0) scale(1);
 }
 
-.theme-toggle::after {
+.theme-toggle::after,
+.view-toggle::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 8px);
@@ -279,7 +283,8 @@ html.dark .shell {
   z-index: 40;
 }
 
-.theme-toggle:hover::after {
+.theme-toggle:hover::after,
+.view-toggle:hover::after {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1358,7 +1363,8 @@ html.dark .cover-ph.ph-4 {
     fill 0.34s ease !important;
 }
 
-.theme-fade .theme-toggle .icon {
+.theme-fade .theme-toggle .icon,
+.view-toggle .icon {
   transition:
     opacity 0.28s ease,
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -1434,6 +1440,100 @@ html.dark .cover-ph.ph-4 {
 .btn-ghost:hover {
   opacity: 1;
   background: rgba(127, 127, 127, 0.07);
+}
+
+/* ---------- 强制手机版（桌面预览） ---------- */
+html.view-mobile {
+  --radius: 34px;
+  --radius-lg: 34px;
+  --radius-sm: 16px;
+  --pad-shell: 24px;
+  --pad-card: 24px;
+}
+
+html.view-mobile body {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+html.view-mobile .shell {
+  border-radius: 40px;
+  padding: 0 var(--pad-shell);
+}
+
+html.view-mobile .site-header {
+  padding: 30px 0 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+html.view-mobile .site-nav {
+  gap: 15px;
+  font-size: 12.5px;
+}
+
+html.view-mobile .featured {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.view-mobile .featured .body {
+  padding: var(--pad-card);
+}
+
+html.view-mobile .featured .headline {
+  font-size: 21px;
+}
+
+html.view-mobile .post-grid,
+html.view-mobile .more-grid,
+html.view-mobile .more-grid.cols-3 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+html.view-mobile .post-grid .card-wide {
+  grid-column: auto;
+}
+
+html.view-mobile .row-duo .cover {
+  height: 200px;
+}
+
+html.view-mobile .section-title {
+  font-size: 22px;
+}
+
+html.view-mobile .article-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+html.view-mobile .toc {
+  display: none;
+}
+
+html.view-mobile .article-head {
+  margin-top: 36px;
+}
+
+html.view-mobile .article-title {
+  font-size: 27px;
+  letter-spacing: -0.022em;
+}
+
+html.view-mobile .article-cover {
+  border-radius: var(--radius);
+  margin: 24px 0 30px;
+}
+
+html.view-mobile .prose-body {
+  font-size: 16.5px;
+  line-height: 1.88;
+}
+
+html.view-mobile .post-nav {
+  grid-template-columns: 1fr;
 }
 
 /* ---------- 响应式 ---------- */

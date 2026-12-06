@@ -36,7 +36,7 @@ const navItems = [
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta id="viewport-meta" name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -66,6 +66,23 @@ const navItems = [
             window.matchMedia("(prefers-color-scheme: dark)").matches)
         if (dark) document.documentElement.classList.add("dark")
         document.documentElement.dataset.mode = mode
+      })()
+    </script>
+
+    <script is:inline>
+      // 视图模式：自动（响应式）/ 桌面版 / 手机版
+      ;(function () {
+        var view = localStorage.getItem("view") || "auto"
+        if (view !== "desktop" && view !== "mobile") view = "auto"
+        var meta = document.getElementById("viewport-meta")
+        if (view === "desktop") {
+          document.documentElement.classList.add("view-desktop")
+          if (meta) meta.setAttribute("content", "width=1200")
+        } else if (view === "mobile") {
+          document.documentElement.classList.add("view-mobile")
+          if (meta) meta.setAttribute("content", "width=430")
+        }
+        document.documentElement.dataset.view = view
       })()
     </script>
   </head>
@@ -103,6 +120,33 @@ const navItems = [
                 <circle cx="10.5" cy="10.5" r="6.5"></circle>
                 <path d="m15.4 15.4 4.1 4.1"></path>
               </svg>
+            </button>
+
+            <button
+              class="icon-btn view-toggle"
+              id="view-toggle"
+              type="button"
+              aria-label="切换浏览视图"
+              data-tip="自动"
+            >
+              <span class="icon" data-icon="auto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <rect x="2.6" y="6" width="10" height="9" rx="2"></rect>
+                  <rect x="15" y="9" width="6.4" height="11" rx="2"></rect>
+                </svg>
+              </span>
+              <span class="icon" data-icon="desktop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.6" y="4.4" width="18.8" height="12.4" rx="2.2"></rect>
+                  <path d="M9.2 20.4h5.6M12 16.8v3.6"></path>
+                </svg>
+              </span>
+              <span class="icon" data-icon="mobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.6"></rect>
+                  <path d="M10.6 18.4h2.8"></path>
+                </svg>
+              </span>
             </button>
 
             <button
@@ -283,6 +327,44 @@ const navItems = [
         mql.addEventListener("change", function () {
           if ((root.dataset.mode || "auto") === "auto") paint("auto")
         })
+
+        // 视图模式：自动 / 桌面版 / 手机版
+        var viewBtn = document.getElementById("view-toggle")
+        if (viewBtn) {
+          var viewIcons = viewBtn.querySelectorAll(".icon")
+          var viewOrder = ["auto", "desktop", "mobile"]
+          var viewLabels = { auto: "自动", desktop: "桌面版", mobile: "手机版" }
+
+          function paintView(mode) {
+            root.dataset.view = mode
+            root.classList.toggle("view-desktop", mode === "desktop")
+            root.classList.toggle("view-mobile", mode === "mobile")
+            for (var i = 0; i < viewIcons.length; i++) {
+              viewIcons[i].classList.toggle("is-on", viewIcons[i].dataset.icon === mode)
+            }
+            viewBtn.dataset.tip = viewLabels[mode]
+            viewBtn.setAttribute("aria-label", "切换浏览视图（当前：" + viewLabels[mode] + "）")
+            viewBtn.setAttribute("title", "视图：" + viewLabels[mode])
+          }
+
+          paintView(root.dataset.view || "auto")
+
+          var savedScroll = sessionStorage.getItem("view-scroll")
+          if (savedScroll) {
+            sessionStorage.removeItem("view-scroll")
+            window.scrollTo(0, parseInt(savedScroll, 10) || 0)
+          }
+
+          viewBtn.addEventListener("click", function () {
+            var cur = root.dataset.view || "auto"
+            var next = viewOrder[(viewOrder.indexOf(cur) + 1) % viewOrder.length]
+            localStorage.setItem("view", next)
+            sessionStorage.setItem("view-scroll", String(window.scrollY || 0))
+            paintView(next)
+            // 视口宽度只能靠 meta 重新加载才可靠（尤其 iOS）
+            location.reload()
+          })
+        }
 
         // 回到顶部
         var top = document.getElementById("to-top")
