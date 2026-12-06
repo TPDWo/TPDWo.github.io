@@ -1,6 +1,7 @@
 ---
 title: "你好，世界"
 description: "这个博客的第一篇文章，聊聊为什么重新搭一个自己的站点。"
+heroImage: "/images/covers/dune.jpg"
 pubDate: 2026-12-05
 tags: ["随笔"]
 ---

@@ -1,17 +1,76 @@
 ---
-import Footer from "~/components/astro/footer.astro"
-import Intro from "~/components/astro/intro.astro"
-import RecentBlogs from "~/components/astro/recent-blogs.astro"
-import MainLayout from "~/layouts/main.astro"
-import { getLanguagePaths } from "~/utils/langs"
+import PostCover from "~/components/PostCover.astro"
+import Page from "~/layouts/page.astro"
+import { getPostsByLocale } from "~/utils"
 
 export function getStaticPaths() {
-  return getLanguagePaths()
+  return [{ params: { lang: "zh" } }]
+}
+
+const posts = await getPostsByLocale("zh")
+const featured = posts[0]
+const rest = posts.slice(1)
+
+const cn = (d: Date | string) => {
+  const dt = new Date(d)
+  return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`
 }
 ---
 
-<MainLayout ogImage="/preview.png">
-  <Intro />
-  <RecentBlogs />
-  <Footer />
-</MainLayout>
+<Page>
+  <section style="margin-top:58px">
+    <h1 class="section-title">最新文章</h1>
+  </section>
+
+  {
+    featured && (
+      <a
+        class="card featured"
+        href={`/zh/posts/${featured.id}/`}
+        style="margin-top:24px"
+      >
+        <PostCover
+          src={featured.data.heroImage}
+          title={featured.data.title}
+          class="cover"
+          ratio="4 / 3"
+        />
+        <div class="body">
+          <div>
+            <div class="tag">{featured.data.tags?.[0] ?? "文章"}</div>
+            <h2 class="headline" style="margin-top:12px">
+              {featured.data.title}
+            </h2>
+            <p
+              class="muted"
+              style="margin-top:14px;font-size:14px;line-height:1.85"
+            >
+              {featured.data.description}
+            </p>
+          </div>
+          <div class="tag">{cn(featured.data.pubDate)}</div>
+        </div>
+      </a>
+    )
+  }
+
+  <div class="post-grid" style="margin-top:24px">
+    {
+      rest.map((post) => (
+        <a class="card" href={`/zh/posts/${post.id}/`}>
+          <PostCover
+            src={post.data.heroImage}
+            title={post.data.title}
+            class="cover"
+            ratio="16 / 10"
+          />
+          <div class="body">
+            <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
+            <h2 class="headline">{post.data.title}</h2>
+            <div class="date">{cn(post.data.pubDate)}</div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Page>

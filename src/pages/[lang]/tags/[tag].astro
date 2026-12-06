@@ -1,33 +1,41 @@
 ---
-import TagComponent from "~/components/astro/tag.astro"
-import { langs } from "~/i18n/ui"
+import Page from "~/layouts/page.astro"
 import { getPostsByLocale } from "~/utils"
 
-export interface Props {
-  posts: any
-  tag: string
+export async function getStaticPaths() {
+  const posts = await getPostsByLocale("zh")
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags || []))]
+
+  return tags.map((tag) => ({
+    params: { lang: "zh", tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags?.includes(tag)) },
+  }))
 }
 
-export async function getStaticPaths() {
-  const paths = await Promise.all(
-    langs.map(async (lang) => {
-      const posts = await getPostsByLocale(lang)
-      const uniqueTags = [
-        ...new Set(posts.flatMap((post: any) => post.data.tags || [])),
-      ]
+const { tag, posts } = Astro.props
 
-      return uniqueTags.map((tag) => ({
-        params: { tag, lang },
-        props: {
-          posts,
-          tag,
-        },
-      }))
-    }),
-  )
-
-  return paths.flat()
+const cn = (d: Date | string) => {
+  const dt = new Date(d)
+  return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`
 }
 ---
 
-<TagComponent {...Astro.props} />
+<Page title={`标签：${tag}`} description={`所有标签为 ${tag} 的文章`}>
+  <section style="margin-top:58px">
+    <h1 class="section-title">#{tag}</h1>
+    <p class="muted" style="margin-top:10px;font-size:14px">
+      {posts.length} 篇文章
+    </p>
+  </section>
+
+  <div style="margin-top:26px">
+    {
+      posts.map((post) => (
+        <a class="archive-row" href={`/zh/posts/${post.id}/`}>
+          <span class="t">{post.data.title}</span>
+          <span class="d">{cn(post.data.pubDate)}</span>
+        </a>
+      ))
+    }
+  </div>
+</Page>

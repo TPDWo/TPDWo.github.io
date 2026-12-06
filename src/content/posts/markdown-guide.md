@@ -1,6 +1,7 @@
 ---
 title: "Markdown 写作速查"
 description: "标题、列表、引用、代码块、表格，写博客最常用的几种语法。"
+heroImage: "/images/covers/writing.jpg"
 pubDate: 2026-12-06
 tags: ["写作", "Markdown"]
 ---

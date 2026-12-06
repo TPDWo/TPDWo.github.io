@@ -1,0 +1,106 @@
+---
+import "~/styles/site.css"
+import { zh } from "~/config"
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  noindex?: boolean
+}
+
+const { title, description, ogImage, noindex } = Astro.props
+
+const siteName = zh.siteName
+const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${zh.meta.slogan}`
+const pageDesc = description || zh.meta.description
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined
+const year = new Date().getFullYear()
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" href="/avatar.jpg" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+
+    <script is:inline>
+      const theme =
+        localStorage.getItem("theme") ??
+        (window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light")
+      if (theme === "dark") document.documentElement.classList.add("dark")
+    </script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a href="/" class="brand">{siteName}</a>
+        <nav class="site-nav">
+          <a href="/zh/archive/">归档</a>
+          <a href="/zh/about/">关于</a>
+          <a href="/atom.xml">RSS</a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="切换深浅色"
+            style="background:none;border:0;padding:0;cursor:pointer;color:inherit;font-size:13px;line-height:1"
+          >
+            <span class="light-only">◐</span>
+            <span class="dark-only">◑</span>
+          </button>
+        </nav>
+      </header>
+
+      <slot />
+
+      <footer class="site-footer">
+        <span>© {year} {siteName}</span>
+        <span>·</span>
+        <a href="https://astro.build">Powered by Astro</a>
+        <span>·</span>
+        <a href="https://github.com/TPDWo">GitHub</a>
+      </footer>
+    </div>
+
+    <script is:inline>
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const root = document.documentElement
+        root.classList.toggle("dark")
+        localStorage.setItem(
+          "theme",
+          root.classList.contains("dark") ? "dark" : "light",
+        )
+      })
+    </script>
+
+    <style is:global>
+      .dark-only {
+        display: none;
+      }
+      html.dark .dark-only {
+        display: inline;
+      }
+      html.dark .light-only {
+        display: none;
+      }
+    </style>
+  </body>
+</html>
