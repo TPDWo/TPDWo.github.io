@@ -978,45 +978,6 @@ html.dark .cover-ph.ph-4 {
   font-weight: 500;
 }
 
-.toc-inline {
-  display: none;
-  margin-top: 4px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 0 16px;
-  font-size: 13.5px;
-}
-
-.toc-inline summary {
-  cursor: pointer;
-  padding: 12px 0;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  list-style: none;
-}
-
-.toc-inline summary::-webkit-details-marker {
-  display: none;
-}
-
-.toc-inline ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 14px;
-}
-
-.toc-inline li.d3 {
-  padding-left: 14px;
-}
-
-.toc-inline a {
-  display: block;
-  padding: 5px 0;
-  color: var(--text-soft);
-}
-
 /* ---------- 文章尾部 ---------- */
 .article-foot {
   margin-top: 56px;
@@ -1574,170 +1535,13 @@ html.view-mobile .chapter-bar {
   background: rgba(127, 127, 127, 0.07);
 }
 
-/* ---------- 强制手机版（桌面预览） ---------- */
-html.view-mobile {
+/* ---------- 手机版布局（真机断点与强制手机共用） ---------- */
+@mixin mobile-layout {
   --radius: 34px;
   --radius-lg: 34px;
   --radius-sm: 16px;
   --pad-shell: 24px;
   --pad-card: 24px;
-}
-
-html.view-mobile body {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 12px;
-}
-
-html.view-mobile .shell {
-  border-radius: 40px;
-  padding: 0 var(--pad-shell);
-}
-
-html.view-mobile .site-header {
-  padding: 30px 0 16px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-html.view-mobile .site-nav {
-  gap: 15px;
-  font-size: 12.5px;
-  width: 100%;
-}
-
-html.view-mobile .nav-tools {
-  margin-left: auto;
-  margin-right: -8px;
-}
-
-html.view-mobile .featured {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-html.view-mobile .featured .body {
-  padding: var(--pad-card);
-}
-
-html.view-mobile .featured .headline {
-  font-size: 21px;
-}
-
-html.view-mobile .post-grid,
-html.view-mobile .more-grid,
-html.view-mobile .more-grid.cols-3 {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-
-html.view-mobile .post-grid .card-wide {
-  grid-column: auto;
-}
-
-html.view-mobile .row-duo .cover {
-  height: 200px;
-}
-
-html.view-mobile .section-title {
-  font-size: 22px;
-}
-
-html.view-mobile .article-layout {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
-html.view-mobile .toc {
-  display: none;
-}
-
-html.view-mobile .article-head {
-  margin-top: 36px;
-}
-
-html.view-mobile .article-title {
-  font-size: 27px;
-  letter-spacing: -0.022em;
-}
-
-html.view-mobile .article-cover {
-  border-radius: var(--radius);
-  margin: 24px 0 30px;
-}
-
-html.view-mobile .prose-body {
-  font-size: 16.5px;
-  line-height: 1.88;
-}
-
-html.view-mobile .related {
-  grid-template-columns: 1fr;
-}
-
-html.view-mobile .post-nav {
-  grid-template-columns: 1fr;
-}
-
-html.view-mobile .post-nav .right {
-  text-align: left;
-}
-
-/* ---------- 响应式 ---------- */
-@media (max-width: 1080px) {
-  .chapter-bar {
-    display: none;
-  }
-
-  .article-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .toc {
-    display: none;
-  }
-
-  .toc-inline {
-    display: block;
-    margin-top: 22px;
-  }
-}
-
-@media (max-width: 900px) {
-  .post-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .post-grid .card-wide {
-    grid-column: auto;
-  }
-
-  .more-grid,
-  .more-grid.cols-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .featured {
-    grid-template-columns: 1fr;
-  }
-
-  .featured .cover {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-@media (max-width: 760px) {
-  :root {
-    --radius: 34px;
-    --radius-lg: 34px;
-    --radius-sm: 16px;
-    --pad-shell: 24px;
-    --pad-card: 24px;
-  }
-
-  body {
-    padding: 12px;
-  }
 
   .shell {
     border-radius: 40px;
@@ -1761,6 +1565,10 @@ html.view-mobile .post-nav .right {
     margin-right: -8px;
   }
 
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .featured .body {
     padding: var(--pad-card);
   }
@@ -1772,12 +1580,29 @@ html.view-mobile .post-nav .right {
   .post-grid,
   .more-grid,
   .more-grid.cols-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .post-grid .card-wide {
+    grid-column: auto;
+  }
+
+  .row-duo .cover {
+    height: 200px;
   }
 
   .section-title {
     font-size: 22px;
+  }
+
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .toc {
+    display: none;
   }
 
   .article-head {
@@ -1809,6 +1634,67 @@ html.view-mobile .post-nav .right {
 
   .post-nav .right {
     text-align: left;
+  }
+}
+
+/* 强制手机版（桌面预览） */
+html.view-mobile {
+  @include mobile-layout;
+
+  body {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .chapter-bar {
+    display: none;
+  }
+
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .toc {
+    display: none;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-grid .card-wide {
+    grid-column: auto;
+  }
+
+  .more-grid,
+  .more-grid.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured {
+    grid-template-columns: 1fr;
+  }
+
+  .featured .cover {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    @include mobile-layout;
+  }
+
+  body {
+    padding: 12px;
   }
 }
 
