@@ -396,6 +396,8 @@ const navItems = [
             var r = Math.min(1, Math.max(0, e.clientX / window.innerWidth))
             var h = document.documentElement.scrollHeight - window.innerHeight
             window.scrollTo({ top: r * h, behavior: "instant" })
+            if (barFill) barFill.style.transform = "scaleX(" + r + ")"
+            if (barKnob) barKnob.style.left = r * 100 + "%"
           }
           bar.addEventListener("pointerdown", function (e) {
             barDrag = true
