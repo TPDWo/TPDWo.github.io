@@ -618,71 +618,6 @@ html.dark .cover-ph.ph-4 {
   }
 }
 
-/* ---------- 两列大卡 ---------- */
-.post-grid.two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
-  margin-top: 36px;
-}
-
-.post-grid.two .cover {
-  aspect-ratio: auto !important;
-  flex: none;
-  height: 300px;
-}
-
-.post-grid.two .cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ---------- 横向卡 ---------- */
-.post-grid.row-h {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
-  margin-top: 36px;
-  margin-bottom: 12px;
-}
-
-.post-grid.row-h .card {
-  flex-direction: row;
-  align-items: stretch;
-}
-
-.post-grid.row-h .cover {
-  width: 44%;
-  flex: none;
-  aspect-ratio: auto !important;
-  height: auto;
-  min-height: 230px;
-}
-
-.post-grid.row-h .cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.post-grid.row-h .body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.post-grid.row-h .headline {
-  font-size: 19px;
-}
-
-.post-grid.row-h .lede {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 /* ---------- 目录 / 归档 ---------- */
 .year-block {
   margin-top: 36px;
@@ -1513,12 +1448,6 @@ html.dark .cover-ph.ph-4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .post-grid.two,
-  .post-grid.row-h {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
   .post-grid .card-wide {
     grid-column: auto;
   }
@@ -1577,20 +1506,6 @@ html.dark .cover-ph.ph-4 {
   .more-grid {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-
-  .post-grid.two .cover {
-    height: 220px;
-  }
-
-  .post-grid.row-h .card {
-    flex-direction: column;
-  }
-
-  .post-grid.row-h .cover {
-    width: 100%;
-    height: 200px;
-    min-height: 0;
   }
 
   .section-title {
