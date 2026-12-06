@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props
-const { Content, headings } = await render(post)
+const { Content } = await render(post)
 
 const all = await getPostsByLocale("zh")
 const byTag = all.filter(
@@ -37,7 +37,7 @@ const relatedLabel = byTag.length ? "相关阅读" : "接着读"
 <Page
   title={post.data.title}
   description={post.data.description}
-  ogImage={post.data.ogImage}
+  ogImage={post.data.ogImage ?? `/og/${post.id}.png`}
 >
   <div class="chapter-bar" aria-hidden="true">
     <div class="cb-inner">

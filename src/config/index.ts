@@ -1,5 +1,3 @@
-import { Github } from "lucide-react"
-
 export const defaultLanguage: string = "zh"
 
 const site = "https://tpdwo.github.io"
@@ -11,13 +9,6 @@ export const common = {
     url: site,
   },
   googleAnalyticsId: "",
-  social: [
-    {
-      icon: Github,
-      label: "GitHub",
-      link: "https://github.com/TPDWo",
-    },
-  ],
   navigation: {
     home: true,
     archive: true,

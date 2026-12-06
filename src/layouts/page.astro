@@ -352,7 +352,12 @@ const navItems = [
           var savedScroll = sessionStorage.getItem("view-scroll")
           if (savedScroll) {
             sessionStorage.removeItem("view-scroll")
-            window.scrollTo(0, parseInt(savedScroll, 10) || 0)
+            var restoreY = parseInt(savedScroll, 10) || 0
+            window.addEventListener("load", function () {
+              window.requestAnimationFrame(function () {
+                window.scrollTo({ top: restoreY, behavior: "instant" })
+              })
+            })
           }
 
           viewBtn.addEventListener("click", function () {
@@ -378,26 +383,37 @@ const navItems = [
         var bar = document.getElementById("progress")
         var barFill = bar ? bar.firstElementChild : null
         var barKnob = bar ? bar.querySelector("b") : null
-        var article = document.querySelector(".prose-body")
+
+        function barRect() {
+          var r = bar ? bar.getBoundingClientRect() : null
+          return r && r.width ? r : { left: 0, width: window.innerWidth }
+        }
+
+        function paintBar(p) {
+          if (!barFill) return
+          var r = barRect()
+          var x = Math.max(5, Math.min(r.width - 5, p * r.width))
+          barFill.style.transform = "scaleX(" + p + ")"
+          if (barKnob) barKnob.style.left = x + "px"
+        }
+
         function onScroll() {
           var y = window.scrollY || window.pageYOffset
           if (top) top.classList.toggle("show", y > 520)
-          if (!bar || !article || !barFill) return
+          if (!bar || !barFill) return
           var h = document.documentElement.scrollHeight - window.innerHeight
-          var p = h > 0 ? Math.min(1, y / h) : 0
-          barFill.style.transform = "scaleX(" + p + ")"
-          if (barKnob) barKnob.style.left = Math.max(5, Math.min(window.innerWidth - 5, p * window.innerWidth)) + "px"
+          paintBar(h > 0 ? Math.min(1, Math.max(0, y / h)) : 0)
         }
 
         // 顶部进度条可拖动
         if (bar) {
           var barDrag = false
           function barSeek(e) {
-            var r = Math.min(1, Math.max(0, e.clientX / window.innerWidth))
+            var r = barRect()
+            var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
             var h = document.documentElement.scrollHeight - window.innerHeight
-            window.scrollTo({ top: r * h, behavior: "instant" })
-            if (barFill) barFill.style.transform = "scaleX(" + r + ")"
-            if (barKnob) barKnob.style.left = r * 100 + "%"
+            window.scrollTo({ top: ratio * h, behavior: "instant" })
+            paintBar(ratio)
           }
           bar.addEventListener("pointerdown", function (e) {
             barDrag = true
@@ -453,6 +469,7 @@ const navItems = [
         }
 
         function close() {
+          if (!dialog) return
           dialog.classList.remove("is-open")
           document.body.style.overflow = ""
         }

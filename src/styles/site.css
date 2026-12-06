@@ -239,7 +239,6 @@ html.dark .shell {
 .theme-toggle,
 .view-toggle {
   position: relative;
-  overflow: hidden;
 }
 
 .theme-toggle .icon,
@@ -1713,7 +1712,8 @@ html.view-mobile .post-nav .right {
     grid-column: auto;
   }
 
-  .more-grid {
+  .more-grid,
+  .more-grid.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
