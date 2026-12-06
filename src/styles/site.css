@@ -549,6 +549,16 @@ html.dark .cover-ph.ph-4 {
   margin-top: 26px;
 }
 
+.more-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 40px;
+}
+
+.more-grid.cols-2 .more-headline {
+  font-size: 17px;
+  -webkit-line-clamp: 1;
+}
+
 .more-item {
   display: block;
   padding-top: 14px;
@@ -593,7 +603,6 @@ html.dark .cover-ph.ph-4 {
 }
 
 
-/* ---------- 索引行（无封面的文字条目） ---------- */
 .row-duo .cover {
   aspect-ratio: auto !important;
   flex: none;
@@ -1503,7 +1512,8 @@ html.dark .cover-ph.ph-4 {
   }
 
   .post-grid,
-  .more-grid {
+  .more-grid,
+  .more-grid.cols-2 {
     grid-template-columns: 1fr;
     gap: 20px;
   }
