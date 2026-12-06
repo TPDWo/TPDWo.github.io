@@ -1,16 +1,36 @@
-// @ts-check
-import { defineConfig } from 'astro/config';
+import mdx from "@astrojs/mdx"
+import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
+import tailwind from "@astrojs/tailwind"
+import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections"
+import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers"
+import expressiveCode from "astro-expressive-code"
+import { defineConfig } from "astro/config"
 
-// 部署到 GitHub Pages 前，把下面的 YOURNAME 换成你的 GitHub 用户名。
-// 如果仓库名就叫 <用户名>.github.io，这样填就够了；
-// 如果仓库叫 blog 之类的普通名字，还需要打开 base 并把 index.astro 里的链接改成 `${base}/blog/...`
+import robotsTxt from "astro-robots-txt"
+
+// https://astro.build/config
 export default defineConfig({
-  site: 'https://TPDWo.github.io',
-  // base: '/blog',
-  markdown: {
-    shikiConfig: {
-      theme: 'github-dark',
-      wrap: true,
+  output: "static",
+  prefetch: true,
+  site: "https://tpdwo.github.io",
+  vite: {
+    worker: {
+      plugins: () => [],
     },
   },
-});
+  integrations: [
+    react(),
+    tailwind(),
+    sitemap(),
+    expressiveCode({
+      plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
+      themes: ["material-theme-lighter", "material-theme-darker"],
+      defaultProps: {
+        showLineNumbers: true,
+      },
+    }),
+    mdx(),
+    robotsTxt(),
+  ],
+})

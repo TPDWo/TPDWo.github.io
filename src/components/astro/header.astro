@@ -1,0 +1,61 @@
+---
+import { Rss } from "lucide-react"
+import { ThemeToggle } from "~/components/react/theme-toggle"
+import { en, zh } from "~/config"
+import { getLangFromUrl } from "~/i18n/utils"
+
+const lang = getLangFromUrl(Astro.url)
+const config = lang === "zh" ? zh : en
+---
+
+<header 
+class="flex h-16 w-full items-center justify-between px-4" 
+style={{
+  background: 'rgba(255, 255, 255, 0.1)',
+  borderRadius: '16px',
+  boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
+  backdropFilter: 'blur(0.2px)',
+  WebkitBackdropFilter: 'blur(0.2px)', // Necessary for Safari support
+  border: '1px solid rgba(255, 255, 255, 0.2)',
+}}
+>
+  <a
+    href="/"
+    data-umami-event="site-name"
+    aria-label={`${config.siteName} - 首页`}
+  >
+    <div class="text-2xl font-semibold">{config.siteName}</div>
+  </a>
+
+  <div class="flex items-center gap-6">
+    {
+      config.rss && (
+        <a
+          href="/atom.xml"
+          target="_blank"
+          data-umami-event="rss"
+          aria-label="RSS"
+          title="RSS"
+        >
+          <Rss />
+        </a>
+      )
+    }
+    {
+      config.social.map((social) => (
+        <a
+          href={social.link}
+          target="_blank"
+          class="hidden md:block"
+          data-umami-event={social.label}
+          aria-label={social.label}
+          title={social.label}
+        >
+          <social.icon />
+        </a>
+      ))
+    }
+
+    <ThemeToggle client:load />
+  </div>
+</header>
