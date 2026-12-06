@@ -1483,6 +1483,11 @@ html.view-mobile .site-header {
 html.view-mobile .site-nav {
   gap: 15px;
   font-size: 12.5px;
+  width: 100%;
+}
+
+html.view-mobile .nav-tools {
+  margin-left: auto;
 }
 
 html.view-mobile .featured {
@@ -1614,6 +1619,11 @@ html.view-mobile .post-nav {
   .site-nav {
     gap: 15px;
     font-size: 12.5px;
+    width: 100%;
+  }
+
+  .nav-tools {
+    margin-left: auto;
   }
 
   .featured .body {
