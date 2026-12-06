@@ -88,7 +88,7 @@ const navItems = [
   </head>
 
   <body>
-    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"><i></i></div>
 
     <div class="shell">
       <header class="site-header">
@@ -376,14 +376,41 @@ const navItems = [
 
         // 阅读进度
         var bar = document.getElementById("progress")
+        var barFill = bar ? bar.firstElementChild : null
         var article = document.querySelector(".prose-body")
         function onScroll() {
           var y = window.scrollY || window.pageYOffset
           if (top) top.classList.toggle("show", y > 520)
-          if (!bar || !article) return
+          if (!bar || !article || !barFill) return
           var h = document.documentElement.scrollHeight - window.innerHeight
           var p = h > 0 ? Math.min(1, y / h) : 0
-          bar.style.transform = "scaleX(" + p + ")"
+          barFill.style.transform = "scaleX(" + p + ")"
+        }
+
+        // 顶部进度条可拖动
+        if (bar) {
+          var barDrag = false
+          function barSeek(e) {
+            var r = Math.min(1, Math.max(0, e.clientX / window.innerWidth))
+            var h = document.documentElement.scrollHeight - window.innerHeight
+            window.scrollTo({ top: r * h, behavior: "instant" })
+          }
+          bar.addEventListener("pointerdown", function (e) {
+            barDrag = true
+            bar.classList.add("is-drag")
+            barSeek(e)
+            try { bar.setPointerCapture(e.pointerId) } catch (err) {}
+            e.preventDefault()
+          })
+          bar.addEventListener("pointermove", function (e) {
+            if (barDrag) barSeek(e)
+          })
+          function barEnd() {
+            barDrag = false
+            bar.classList.remove("is-drag")
+          }
+          bar.addEventListener("pointerup", barEnd)
+          bar.addEventListener("pointercancel", barEnd)
         }
         window.addEventListener("scroll", onScroll, { passive: true })
         window.addEventListener("resize", onScroll)

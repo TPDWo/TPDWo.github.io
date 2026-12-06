@@ -1181,12 +1181,33 @@ html.dark .cover-ph.ph-4 {
   left: 0;
   height: 2.5px;
   width: 100%;
+  background: transparent;
+  z-index: 60;
+  cursor: ew-resize;
+  transition: height 0.18s ease;
+}
+
+.progress::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  background: var(--accent);
-  z-index: 60;
-  pointer-events: none;
   transition: transform 0.1s linear;
+}
+
+.progress:hover,
+.progress.is-drag {
+  height: 4px;
 }
 
 /* ---------- 文章顶部章节条 ---------- */
@@ -1197,10 +1218,13 @@ html.dark .cover-ph.ph-4 {
   right: 0;
   z-index: 45;
   background: var(--paper);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
+  background: color-mix(in srgb, var(--paper) 48%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
   transform: translateY(-101%);
   opacity: 0;
   pointer-events: none;
@@ -1210,6 +1234,12 @@ html.dark .cover-ph.ph-4 {
 }
 
 .chapter-bar.is-on {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chapter-bar.is-drag {
   transform: none;
   opacity: 1;
   pointer-events: auto;
@@ -1265,6 +1295,22 @@ html.dark .cover-ph.ph-4 {
   bottom: -1px;
   height: 1.5px;
   background: var(--line);
+  cursor: ew-resize;
+  transition: height 0.18s ease;
+}
+
+.cb-progress::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9px;
+  height: 12px;
+}
+
+.chapter-bar:hover .cb-progress,
+.chapter-bar.is-drag .cb-progress {
+  height: 3px;
 }
 
 .cb-progress i {
