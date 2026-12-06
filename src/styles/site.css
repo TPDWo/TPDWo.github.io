@@ -1177,7 +1177,7 @@ html.dark .cover-ph.ph-4 {
 /* ---------- 阅读进度条 ---------- */
 .progress {
   position: fixed;
-  top: 5px;
+  top: 0;
   left: 0;
   height: 2.5px;
   width: 100%;
@@ -1282,7 +1282,7 @@ html.dark .cover-ph.ph-4 {
   height: 38px;
   padding: 0 20px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--text);
   white-space: nowrap;
