@@ -1,5 +1,6 @@
 ---
 title: "清理 Mac 磁盘的一点记录"
+heroImage: "/images/covers/mac.jpg"
 description: "不装清理软件，手动找出真正占空间的东西。"
 pubDate: 2026-11-28
 tags: ["Mac"]

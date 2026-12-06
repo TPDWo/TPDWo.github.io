@@ -1,5 +1,6 @@
 ---
 title: "给博客换主题的几次折腾"
+heroImage: "/images/covers/paper.jpg"
 description: "从卡片堆到杂志版式，中间试错了三轮。"
 pubDate: 2026-11-20
 tags: ["随笔", "Astro"]

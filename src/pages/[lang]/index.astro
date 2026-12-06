@@ -8,59 +8,56 @@ export function getStaticPaths() {
 }
 
 const posts = await getPostsByLocale("zh")
-const featured = posts[0]
-const latest = posts.slice(1, 4)
-const more = posts.slice(4)
+const hero = posts[0]
+const row2 = posts.slice(1, 4)
+const row4 = posts.slice(4)
+// 底部一行按四列排；不足四列时用一个「全部文章」瓷片补满
+const slotsLeft = row4.length % 4 === 0 ? 0 : 4 - (row4.length % 4)
 ---
 
 <Page>
-  <section class="section-head">
-    <div>
-      <div class="eyebrow">Latest</div>
-      <h1 class="section-title">最新文章</h1>
-    </div>
-    <a class="link-more" href="/zh/archive/">全部 {posts.length} 篇 →</a>
-  </section>
-
   {
-    featured && (
-      <a class="card featured" href={`/zh/posts/${featured.id}/`}>
-        <PostCover
-          src={featured.data.heroImage}
-          title={featured.data.title}
-          class="cover"
-          ratio="16 / 11"
-        />
-        <div class="body">
-          <div>
-            <div class="tag">{featured.data.tags?.[0] ?? "文章"}</div>
-            <h2 class="headline">{featured.data.title}</h2>
-            <p class="lede">{featured.data.description}</p>
-          </div>
+    hero && (
+      <a class="hero" href={`/zh/posts/${hero.id}/`}>
+        <div class="hero-media">
+          <PostCover
+            src={hero.data.heroImage}
+            title={hero.data.title}
+            class="cover"
+            ratio="21 / 9"
+          />
+        </div>
+        <div class="hero-body">
+          <div class="eyebrow">Latest · {hero.data.tags?.[0] ?? "文章"}</div>
+          <h1 class="hero-title">{hero.data.title}</h1>
+          <p class="hero-lede">{hero.data.description}</p>
           <div class="meta-row">
-            <span>{cnDate(featured.data.pubDate)}</span>
+            <span>{cnDate(hero.data.pubDate)}</span>
             <span class="dot" />
-            <span>{readingTime(featured.body)} 分钟</span>
+            <span>{readingTime(hero.body)} 分钟阅读</span>
           </div>
         </div>
       </a>
     )
   }
 
-  <div class="post-grid">
+  <div class="bento">
     {
-      latest.map((post) => (
-        <a class="card" href={`/zh/posts/${post.id}/`}>
+      row2.map((post, i) => (
+        <a
+          class:list={["card", i === 0 && "span-2"]}
+          href={`/zh/posts/${post.id}/`}
+        >
           <PostCover
             src={post.data.heroImage}
             title={post.data.title}
             class="cover"
-            ratio="16 / 10"
+            ratio={i === 0 ? "16 / 9" : "4 / 3"}
           />
           <div class="body">
             <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
-            <h2 class="headline">{post.data.title}</h2>
-            <div class="date">
+            <h2 class="card-title">{post.data.title}</h2>
+            <div class="card-meta">
               {cnDate(post.data.pubDate)} · {readingTime(post.body)} 分钟
             </div>
           </div>
@@ -70,27 +67,44 @@ const more = posts.slice(4)
   </div>
 
   {
-    more.length > 0 && (
+    row4.length > 0 && (
       <section class="more-section">
-        <div class="section-head" style="margin-top:0">
+        <div class="section-head">
           <div>
             <div class="eyebrow">More</div>
             <h2 class="section-title">更多文章</h2>
           </div>
-          <a class="link-more" href="/zh/archive/">
-            目录 →
-          </a>
         </div>
-        <div class="more-grid">
-          {more.map((post, i) => (
-            <a class="more-item" href={`/zh/posts/${post.id}/`}>
-              <div class="more-index">{String(i + 1).padStart(2, "0")}</div>
-              <h3 class="more-headline">{post.data.title}</h3>
-              <div class="more-date">
-                {post.data.tags?.[0] ?? "文章"} · {cnDate(post.data.pubDate)}
+        <div class="grid-small">
+          {row4.map((post) => (
+            <a class="card" href={`/zh/posts/${post.id}/`}>
+              <PostCover
+                src={post.data.heroImage}
+                title={post.data.title}
+                class="cover"
+                ratio="4 / 3"
+              />
+              <div class="body">
+                <h3 class="card-title sm">{post.data.title}</h3>
+                <div class="card-meta">{cnDate(post.data.pubDate)}</div>
               </div>
             </a>
           ))}
+          {slotsLeft > 0 && (
+            <a
+              class="see-all"
+              href="/zh/archive/"
+              style={`grid-column: span ${slotsLeft}`}
+            >
+              <span class="see-all-label">
+                全部文章
+                <svg class="see-all-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h13M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span class="see-all-count">共 {posts.length} 篇</span>
+            </a>
+          )}
         </div>
       </section>
     )

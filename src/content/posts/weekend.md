@@ -1,5 +1,6 @@
 ---
 title: "一个安静的周末"
+heroImage: "/images/covers/coffee.jpg"
 description: "没有计划的两天，反而把事情做完了。"
 pubDate: 2026-11-12
 tags: ["随笔"]
