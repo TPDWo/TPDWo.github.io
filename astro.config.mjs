@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 // 如果仓库名就叫 <用户名>.github.io，这样填就够了；
 // 如果仓库叫 blog 之类的普通名字，还需要打开 base 并把 index.astro 里的链接改成 `${base}/blog/...`
 export default defineConfig({
-  site: 'https://YOURNAME.github.io',
+  site: 'https://TPDWo.github.io',
   // base: '/blog',
   markdown: {
     shikiConfig: {
