@@ -1189,6 +1189,97 @@ html.dark .cover-ph.ph-4 {
   transition: transform 0.1s linear;
 }
 
+/* ---------- 文章顶部章节条 ---------- */
+.chapter-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-101%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.chapter-bar.is-on {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cb-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 48px;
+  height: 44px;
+}
+
+.cb-title {
+  flex: none;
+  max-width: 42%;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-current {
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.cb-h2 {
+  color: var(--text-soft);
+}
+
+.cb-h3::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--line-strong);
+}
+
+.cb-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--line);
+}
+
+.cb-progress i {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  opacity: 0.8;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+html.view-mobile .chapter-bar {
+  display: none;
+}
+
 /* ---------- 回到顶部 ---------- */
 .to-top {
   position: fixed;
@@ -1564,6 +1655,10 @@ html.view-mobile .post-nav .right {
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1080px) {
+  .chapter-bar {
+    display: none;
+  }
+
   .article-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

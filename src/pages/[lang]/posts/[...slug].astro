@@ -39,6 +39,17 @@ const relatedLabel = byTag.length ? "相关阅读" : "接着读"
   description={post.data.description}
   ogImage={post.data.ogImage}
 >
+  <div class="chapter-bar" aria-hidden="true">
+    <div class="cb-inner">
+      <span class="cb-title">{post.data.title}</span>
+      <span class="cb-current">
+        <span class="cb-h2"></span>
+        <span class="cb-h3"></span>
+      </span>
+    </div>
+    <div class="cb-progress"><i></i></div>
+  </div>
+
   <div class="article-solo">
     <article>
       <header class="article-head">
@@ -116,5 +127,64 @@ const relatedLabel = byTag.length ? "相关阅读" : "接着读"
     </article>
   </div>
 
-</Page>
 
+<script is:inline>
+  ;(function () {
+    var bar = document.querySelector(".chapter-bar")
+    var article = document.querySelector(".article-solo article")
+    if (!bar || !article) return
+    var head = article.querySelector(".article-head")
+    var body = article.querySelector(".prose-body")
+    var hs = article.querySelectorAll(".prose-body h2, .prose-body h3")
+    var el2 = bar.querySelector(".cb-h2")
+    var el3 = bar.querySelector(".cb-h3")
+    var fill = bar.querySelector(".cb-progress i")
+    var ticking = false
+
+    function y(el) {
+      return el.getBoundingClientRect().top + window.scrollY
+    }
+
+    function paint() {
+      ticking = false
+      var sy = window.scrollY
+      var vh = window.innerHeight
+      var aTop = y(article)
+      var aBottom = body ? y(body) + body.offsetHeight : aTop + article.offsetHeight
+      var headBottom = head ? y(head) + head.offsetHeight : aTop + 260
+      var on = sy > headBottom - 72 && sy + vh < aBottom + 200
+      bar.classList.toggle("is-on", on)
+
+      var start = aTop - 40
+      var end = Math.max(start + 1, aBottom - vh)
+      var p = Math.min(1, Math.max(0, (sy - start) / (end - start)))
+      fill.style.transform = "scaleX(" + p + ")"
+
+      var cur2 = ""
+      var cur3 = ""
+      for (var i = 0; i < hs.length; i++) {
+        if (y(hs[i]) - 96 > sy) break
+        if (hs[i].tagName === "H2") {
+          cur2 = hs[i].textContent.trim()
+          cur3 = ""
+        } else {
+          cur3 = hs[i].textContent.trim()
+        }
+      }
+      if (el2.textContent !== cur2) el2.textContent = cur2
+      if (el3.textContent !== cur3) el3.textContent = cur3
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(paint)
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    paint()
+  })()
+</script>
+</Page>
