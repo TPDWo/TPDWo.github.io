@@ -38,12 +38,13 @@ export const common = {
 
 export const zh = {
   ...common,
-  siteName: "我的博客",
+  siteName: "Soon's Blog",
+  tagline: "Tech · Images · Life",
   meta: {
     ...common.meta,
-    title: "我的博客",
+    title: "Soon's Blog",
     slogan: "记录技术、影像与生活",
-    description: "一个用 Astro 搭建的个人博客，记录技术笔记、影像创作与日常。",
+    description: "Soon 的个人博客，写技术笔记、影像创作与日常观察。",
   },
   navigation: {
     ...common.navigation,

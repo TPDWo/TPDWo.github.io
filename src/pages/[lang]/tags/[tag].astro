@@ -21,11 +21,10 @@ const cn = (d: Date | string) => {
 ---
 
 <Page title={`标签：${tag}`} description={`所有标签为 ${tag} 的文章`}>
-  <section style="margin-top:58px">
+  <section class="section-head">
+    <div class="eyebrow">Tag</div>
     <h1 class="section-title">#{tag}</h1>
-    <p class="muted" style="margin-top:10px;font-size:14px">
-      {posts.length} 篇文章
-    </p>
+    <p class="section-note">{posts.length} 篇文章</p>
   </section>
 
   <div style="margin-top:26px">

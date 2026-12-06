@@ -1,24 +1,24 @@
 ---
 import { render } from "astro:content"
 import Page from "~/layouts/page.astro"
-import { getPostsByLocale } from "~/utils"
+import { cnDate, getPostsByLocale, readingTime } from "~/utils"
 
 export async function getStaticPaths() {
   const posts = await getPostsByLocale("zh")
 
-  return posts.map((post) => ({
+  return posts.map((post, index) => ({
     params: { lang: "zh", slug: post.id },
-    props: { post },
+    props: {
+      post,
+      // 列表按时间倒序：index+1 是更旧的一篇，index-1 是更新的一篇
+      prev: posts[index - 1] ?? null,
+      next: posts[index + 1] ?? null,
+    },
   }))
 }
 
-const { post } = Astro.props
+const { post, prev, next } = Astro.props
 const { Content } = await render(post)
-
-const cn = (d: Date | string) => {
-  const dt = new Date(d)
-  return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`
-}
 ---
 
 <Page
@@ -28,14 +28,12 @@ const cn = (d: Date | string) => {
 >
   <article class="article-wrap">
     <header class="article-head">
+      <div class="eyebrow">{post.data.tags?.[0] ?? "Essay"}</div>
       <h1 class="article-title">{post.data.title}</h1>
-      <div class="article-meta">
-        {cn(post.data.pubDate)}
-        {
-          post.data.tags?.length ? (
-            <span> · {post.data.tags.join(" / ")}</span>
-          ) : null
-        }
+      <div class="meta-row article-meta">
+        <span>{cnDate(post.data.pubDate)}</span>
+        <span class="dot" />
+        <span>{readingTime(post.body)} 分钟阅读</span>
       </div>
     </header>
 
@@ -51,16 +49,41 @@ const cn = (d: Date | string) => {
       <Content />
     </div>
 
-    {
-      post.data.tags?.length ? (
-        <div class="tag-row">
-          {post.data.tags.map((tag: string) => (
-            <a class="tag-chip" href={`/zh/tags/${tag}/`}>
-              #{tag}
-            </a>
-          ))}
+    <footer class="article-foot">
+      {
+        post.data.tags?.length ? (
+          <div class="tag-row">
+            {post.data.tags.map((tag: string) => (
+              <a class="tag-chip" href={`/zh/tags/${tag}/`}>
+                #{tag}
+              </a>
+            ))}
+          </div>
+        ) : null
+      }
+
+      <div class="post-nav">
+        <div>
+          {
+            prev && (
+              <a href={`/zh/posts/${prev.id}/`}>
+                <div class="dir">Newer</div>
+                <div class="t">{prev.data.title}</div>
+              </a>
+            )
+          }
         </div>
-      ) : null
-    }
+        <div>
+          {
+            next && (
+              <a class="right" href={`/zh/posts/${next.id}/`}>
+                <div class="dir">Older</div>
+                <div class="t">{next.data.title}</div>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </footer>
   </article>
 </Page>

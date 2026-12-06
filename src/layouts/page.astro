@@ -52,7 +52,10 @@ const year = new Date().getFullYear()
   <body>
     <div class="wrap">
       <header class="site-header">
-        <a href="/" class="brand">{siteName}</a>
+        <a href="/" class="brand">
+          {siteName}
+          <small>{zh.tagline}</small>
+        </a>
         <nav class="site-nav">
           <a href="/zh/archive/">目录</a>
           <a href="/zh/about/">关于</a>
@@ -61,7 +64,7 @@ const year = new Date().getFullYear()
             id="theme-toggle"
             type="button"
             aria-label="切换深浅色"
-            style="background:none;border:0;padding:0;cursor:pointer;color:inherit;font-size:13px;line-height:1"
+            style="background:none;border:0;padding:0;cursor:pointer;color:inherit;font-size:12px;line-height:1"
           >
             <span class="light-only">◐</span>
             <span class="dark-only">◑</span>

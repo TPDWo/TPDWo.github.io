@@ -24,3 +24,14 @@ export const getPostsByLocale = async (_locale?: string) => {
     (a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
   )
 }
+
+// 中文按约 400 字 / 分钟估算
+export const readingTime = (body?: string) => {
+  const chars = (body ?? "").replace(/\s+/g, "").length
+  return Math.max(1, Math.round(chars / 400))
+}
+
+export const cnDate = (d: Date | string) => {
+  const dt = new Date(d)
+  return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`
+}

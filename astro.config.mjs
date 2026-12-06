@@ -25,7 +25,7 @@ export default defineConfig({
     sitemap(),
     expressiveCode({
       plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
-      themes: ["material-theme-lighter", "material-theme-darker"],
+      themes: ["github-dark-default"],
       defaultProps: {
         showLineNumbers: true,
       },

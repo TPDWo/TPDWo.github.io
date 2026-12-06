@@ -1,7 +1,7 @@
 ---
 import PostCover from "~/components/PostCover.astro"
 import Page from "~/layouts/page.astro"
-import { getPostsByLocale } from "~/utils"
+import { cnDate, getPostsByLocale, readingTime } from "~/utils"
 
 export function getStaticPaths() {
   return [{ params: { lang: "zh" } }]
@@ -11,15 +11,11 @@ const posts = await getPostsByLocale("zh")
 const featured = posts[0]
 const latest = posts.slice(1, 3)
 const more = posts.slice(3)
-
-const cn = (d: Date | string) => {
-  const dt = new Date(d)
-  return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`
-}
 ---
 
 <Page>
-  <section style="margin-top:44px">
+  <section class="section-head">
+    <div class="eyebrow">Latest</div>
     <h1 class="section-title">最新文章</h1>
   </section>
 
@@ -28,34 +24,31 @@ const cn = (d: Date | string) => {
       <a
         class="card featured"
         href={`/zh/posts/${featured.id}/`}
-        style="margin-top:20px"
+        style="margin-top:24px"
       >
         <PostCover
           src={featured.data.heroImage}
           title={featured.data.title}
           class="cover"
-          ratio="4 / 3"
+          ratio="1 / 1"
         />
         <div class="body">
           <div>
             <div class="tag">{featured.data.tags?.[0] ?? "文章"}</div>
-            <h2 class="headline" style="margin-top:10px">
-              {featured.data.title}
-            </h2>
-            <p
-              class="muted"
-              style="margin-top:12px;font-size:13.5px;line-height:1.85"
-            >
-              {featured.data.description}
-            </p>
+            <h2 class="headline">{featured.data.title}</h2>
+            <p class="lede">{featured.data.description}</p>
           </div>
-          <div class="tag">{cn(featured.data.pubDate)}</div>
+          <div class="meta-row">
+            <span>{cnDate(featured.data.pubDate)}</span>
+            <span class="dot" />
+            <span>{readingTime(featured.body)} 分钟</span>
+          </div>
         </div>
       </a>
     )
   }
 
-  <div class="post-grid" style="margin-top:20px">
+  <div class="post-grid" style="margin-top:24px">
     {
       latest.map((post) => (
         <a class="card" href={`/zh/posts/${post.id}/`}>
@@ -68,7 +61,7 @@ const cn = (d: Date | string) => {
           <div class="body">
             <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
             <h2 class="headline">{post.data.title}</h2>
-            <div class="date">{cn(post.data.pubDate)}</div>
+            <div class="date">{cnDate(post.data.pubDate)}</div>
           </div>
         </a>
       ))
@@ -78,13 +71,18 @@ const cn = (d: Date | string) => {
   {
     more.length > 0 && (
       <section class="more-section">
-        <h2 class="more-title">更多文章</h2>
+        <div class="section-head" style="margin-top:0">
+          <div class="eyebrow">More</div>
+          <h2 class="section-title">更多文章</h2>
+        </div>
         <div class="more-grid">
-          {more.map((post) => (
+          {more.map((post, i) => (
             <a class="more-item" href={`/zh/posts/${post.id}/`}>
-              <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
+              <div class="more-index">{String(i + 1).padStart(2, "0")}</div>
               <h3 class="more-headline">{post.data.title}</h3>
-              <div class="more-date">{cn(post.data.pubDate)}</div>
+              <div class="more-date">
+                {post.data.tags?.[0] ?? "文章"} · {cnDate(post.data.pubDate)}
+              </div>
             </a>
           ))}
         </div>
