@@ -386,7 +386,7 @@ const navItems = [
           var h = document.documentElement.scrollHeight - window.innerHeight
           var p = h > 0 ? Math.min(1, y / h) : 0
           barFill.style.transform = "scaleX(" + p + ")"
-          if (barKnob) barKnob.style.left = p * 100 + "%"
+          if (barKnob) barKnob.style.left = Math.max(5, Math.min(window.innerWidth - 5, p * window.innerWidth)) + "px"
         }
 
         // 顶部进度条可拖动
