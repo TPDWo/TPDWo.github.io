@@ -549,14 +549,15 @@ html.dark .cover-ph.ph-4 {
   margin-top: 26px;
 }
 
-.more-grid.cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px 40px;
+.more-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 0;
 }
 
-.more-grid.cols-2 .more-headline {
+.more-grid.cols-3 .more-headline {
   font-size: 17px;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
 }
 
 .more-item {
@@ -1513,7 +1514,7 @@ html.dark .cover-ph.ph-4 {
 
   .post-grid,
   .more-grid,
-  .more-grid.cols-2 {
+  .more-grid.cols-3 {
     grid-template-columns: 1fr;
     gap: 20px;
   }
