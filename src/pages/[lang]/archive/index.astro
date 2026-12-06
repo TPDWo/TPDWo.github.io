@@ -22,18 +22,18 @@ const cn = (d: Date | string) => {
 }
 ---
 
-<Page title="目录" description="按年份整理的全部文章">
-  <header class="arch-head">
+<Page title="归档" description="按年份整理的全部文章">
+  <section class="section-head">
     <div class="eyebrow">Archive</div>
-    <h1 class="arch-title">目录</h1>
-    <p class="arch-note">共 {posts.length} 篇 · 按时间倒序</p>
-  </header>
+    <h1 class="section-title">目录</h1>
+    <p class="section-note">共 {posts.length} 篇 · 按时间倒序</p>
+  </section>
 
   {
     years.map((year) => (
       <section class="year-block">
         <div class="year-label">{year}</div>
-        <div class="year-list">
+        <div style="margin-top:14px">
           {byYear[year].map((post) => (
             <a class="archive-row" href={`/zh/posts/${post.id}/`}>
               <span class="t">{post.data.title}</span>
