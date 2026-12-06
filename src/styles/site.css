@@ -1488,6 +1488,7 @@ html.view-mobile .site-nav {
 
 html.view-mobile .nav-tools {
   margin-left: auto;
+  margin-right: -8px;
 }
 
 html.view-mobile .featured {
@@ -1624,6 +1625,7 @@ html.view-mobile .post-nav {
 
   .nav-tools {
     margin-left: auto;
+    margin-right: -8px;
   }
 
   .featured .body {
