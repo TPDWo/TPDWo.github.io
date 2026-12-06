@@ -151,7 +151,7 @@ Host github.com
 
 固定下来是四步，每一步都有检查：
 
-1. `npm run build`：先看 24 页有没有报错；
+1. `npm run build`：先看构建有没有报错；
 2. `npm run preview` 或 `npm run dev`：本地把首页、文章页、手机宽度都点一遍；
 3. `git push`：等 Actions；
 4. 查状态、验线上：
@@ -177,7 +177,7 @@ curl -s "https://api.github.com/repos/TPDWo/TPDWo.github.io/actions/runs?per_pag
 
 ## 最后
 
-写完这篇，我把之前的文章都删了。
+写这篇之前，我把之前的文章都删了。
 
 不是否定它们。只是这个站从今天起想换一种记录方式：不追着过去补，先把正在发生的事写清楚。部署、踩坑、修好、再部署，这些过程本身比“总结”更有用。
 
