@@ -114,65 +114,7 @@ const relatedLabel = byTag.length ? "相关阅读" : "接着读"
         </div>
       </footer>
     </article>
-
-    <div class="read-rail" aria-hidden="true">
-      <div class="rr-pct">0%</div>
-      <div class="rr-track">
-        <div class="rr-fill"></div>
-        <div class="rr-thumb"></div>
-      </div>
-    </div>
   </div>
 
-<script is:inline>
-  ;(function () {
-    var rail = document.querySelector(".read-rail")
-    if (!rail) return
-    var fill = rail.querySelector(".rr-fill")
-    var thumb = rail.querySelector(".rr-thumb")
-    var pct = rail.querySelector(".rr-pct")
-    var track = rail.querySelector(".rr-track")
-    var dragging = false
-
-    function max() {
-      return Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-    }
-    function ratio() {
-      return Math.min(1, Math.max(0, window.scrollY / max()))
-    }
-    function paint() {
-      var r = ratio()
-      var h = track.clientHeight
-      fill.style.transform = "scaleY(" + r + ")"
-      thumb.style.transform = "translate(-50%, " + r * h + "px)"
-      pct.textContent = Math.round(r * 100) + "%"
-    }
-    function seek(e) {
-      var rect = track.getBoundingClientRect()
-      var r = (e.clientY - rect.top) / rect.height
-      r = Math.min(1, Math.max(0, r))
-      window.scrollTo({ top: r * max(), behavior: "auto" })
-    }
-
-    track.addEventListener("pointerdown", function (e) {
-      dragging = true
-      track.setPointerCapture(e.pointerId)
-      seek(e)
-    })
-    track.addEventListener("pointermove", function (e) {
-      if (dragging) seek(e)
-    })
-    track.addEventListener("pointerup", function () {
-      dragging = false
-    })
-    track.addEventListener("pointercancel", function () {
-      dragging = false
-    })
-
-    window.addEventListener("scroll", paint, { passive: true })
-    window.addEventListener("resize", paint)
-    paint()
-  })()
-</script>
 </Page>
 
