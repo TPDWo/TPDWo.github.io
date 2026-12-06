@@ -8,27 +8,16 @@ interface Props {
 
 const { src, title, class: cls, ratio } = Astro.props
 
-const palettes = [
-  "linear-gradient(135deg, #e8e2d8 0%, #d9d2c4 45%, #cdc3b2 100%)",
-  "linear-gradient(135deg, #e3e6e8 0%, #d2d6da 45%, #c2c8cd 100%)",
-  "linear-gradient(135deg, #e6e6dd 0%, #d5d8c9 45%, #c6cbb8 100%)",
-  "linear-gradient(135deg, #ece3e0 0%, #ded1cc 45%, #d2c2bb 100%)",
-  "linear-gradient(135deg, #e4e4ea 0%, #d4d4de 45%, #c6c6d2 100%)",
-]
-
-const idx =
-  [...title].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % palettes.length
+const idx = [...title].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 5
 ---
 
-<div class={cls} style={`aspect-ratio:${ratio ?? "16 / 10"};${src ? "" : `background:${palettes[idx]};`}`}>
+<div
+  class:list={[cls, !src && `cover-ph ph-${idx}`]}
+  style={`aspect-ratio:${ratio ?? "16 / 10"};`}
+>
   {
     src && (
-      <img
-        src={src}
-        alt={title}
-        loading="lazy"
-        decoding="async"
-      />
+      <img src={src} alt={title} loading="lazy" decoding="async" />
     )
   }
 </div>

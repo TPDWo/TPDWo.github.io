@@ -18,7 +18,22 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props
-const { Content } = await render(post)
+const { Content, headings } = await render(post)
+
+const all = await getPostsByLocale("zh")
+const byTag = all.filter(
+  (p) =>
+    p.id !== post.id &&
+    (p.data.tags ?? []).some((t: string) => (post.data.tags ?? []).includes(t)),
+)
+const related = (byTag.length ? byTag : all.filter((p) => p.id !== post.id)).slice(
+  0,
+  2,
+)
+const relatedLabel = byTag.length ? "相关阅读" : "接着读"
+
+const toc = (headings ?? []).filter((h) => h.depth === 2 || h.depth === 3)
+const hasToc = toc.length > 1
 ---
 
 <Page
@@ -26,64 +41,150 @@ const { Content } = await render(post)
   description={post.data.description}
   ogImage={post.data.ogImage}
 >
-  <article class="article-wrap">
-    <header class="article-head">
-      <div class="eyebrow">{post.data.tags?.[0] ?? "Essay"}</div>
-      <h1 class="article-title">{post.data.title}</h1>
-      <div class="meta-row article-meta">
-        <span>{cnDate(post.data.pubDate)}</span>
-        <span class="dot" />
-        <span>{readingTime(post.body)} 分钟阅读</span>
-      </div>
-    </header>
-
-    {
-      post.data.heroImage && (
-        <div class="article-cover">
-          <img src={post.data.heroImage} alt={post.data.title} />
+  <div class="article-layout" style={hasToc ? undefined : "grid-template-columns:minmax(0,720px);"}>
+    <article>
+      <header class="article-head">
+        <div class="eyebrow">{post.data.tags?.[0] ?? "Essay"}</div>
+        <h1 class="article-title">{post.data.title}</h1>
+        <div class="meta-row article-meta">
+          <span>{cnDate(post.data.pubDate)}</span>
+          <span class="dot" />
+          <span>{readingTime(post.body)} 分钟阅读</span>
         </div>
-      )
-    }
+      </header>
 
-    <div class="prose-body">
-      <Content />
-    </div>
-
-    <footer class="article-foot">
       {
-        post.data.tags?.length ? (
-          <div class="tag-row">
-            {post.data.tags.map((tag: string) => (
-              <a class="tag-chip" href={`/zh/tags/${tag}/`}>
-                #{tag}
-              </a>
-            ))}
-          </div>
-        ) : null
+        hasToc && (
+          <details class="toc-inline">
+            <summary>目录</summary>
+            <ul>
+              {toc.map((h) => (
+                <li class={h.depth === 3 ? "d3" : "d2"}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
       }
 
-      <div class="post-nav">
-        <div>
-          {
-            prev && (
-              <a href={`/zh/posts/${prev.id}/`}>
-                <div class="dir">Newer</div>
-                <div class="t">{prev.data.title}</div>
-              </a>
-            )
-          }
-        </div>
-        <div>
-          {
-            next && (
-              <a class="right" href={`/zh/posts/${next.id}/`}>
-                <div class="dir">Older</div>
-                <div class="t">{next.data.title}</div>
-              </a>
-            )
-          }
-        </div>
+      {
+        post.data.heroImage && (
+          <div class="article-cover">
+            <img src={post.data.heroImage} alt={post.data.title} />
+          </div>
+        )
+      }
+
+      <div class="prose-body">
+        <Content />
       </div>
-    </footer>
-  </article>
+
+      <footer class="article-foot">
+        {
+          post.data.tags?.length ? (
+            <div class="tag-row">
+              {post.data.tags.map((tag: string) => (
+                <a class="tag-chip" href={`/zh/tags/${tag}/`}>
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          ) : null
+        }
+
+        {
+          related.length > 0 && (
+            <div class="related">
+              <div class="related-label">{relatedLabel}</div>
+              {related.map((p) => (
+                <a class="related-item" href={`/zh/posts/${p.id}/`}>
+                  <span class="rt">{p.data.title}</span>
+                  <span class="rd">{cnDate(p.data.pubDate)}</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+
+        <div class:list={["post-nav", (!prev || !next) && "single"]}>
+          <div>
+            {
+              prev && (
+                <a href={`/zh/posts/${prev.id}/`}>
+                  <div class="dir">Newer</div>
+                  <div class="t">{prev.data.title}</div>
+                </a>
+              )
+            }
+          </div>
+          <div>
+            {
+              next && (
+                <a class="right" href={`/zh/posts/${next.id}/`}>
+                  <div class="dir">Older</div>
+                  <div class="t">{next.data.title}</div>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </footer>
+    </article>
+
+    {
+      hasToc && (
+        <aside class="toc" aria-label="文章目录">
+          <div class="toc-label">On this page</div>
+          <ul id="toc-list">
+            {toc.map((h) => (
+              <li class={h.depth === 3 ? "d3" : "d2"}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
 </Page>
+
+<script is:inline>
+  ;(function () {
+    var links = document.querySelectorAll("#toc-list a")
+    if (!links.length) return
+
+    var targets = []
+    for (var i = 0; i < links.length; i++) {
+      var id = decodeURIComponent(links[i].getAttribute("href").slice(1))
+      var el = document.getElementById(id)
+      if (el) targets.push({ el: el, a: links[i] })
+    }
+
+    function sync() {
+      var pos = window.scrollY + 120
+      var current = targets[0]
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i].el.offsetTop <= pos) current = targets[i]
+      }
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].a.classList.toggle("is-active", targets[j] === current)
+      }
+    }
+
+    window.addEventListener("scroll", sync, { passive: true })
+    sync()
+
+    for (var k = 0; k < links.length; k++) {
+      links[k].addEventListener("click", function (e) {
+        var id = decodeURIComponent(this.getAttribute("href").slice(1))
+        var el = document.getElementById(id)
+        if (!el) return
+        e.preventDefault()
+        var y = el.getBoundingClientRect().top + window.scrollY - 32
+        window.scrollTo({ top: y, behavior: "smooth" })
+        history.replaceState(null, "", "#" + id)
+      })
+    }
+  })()
+</script>

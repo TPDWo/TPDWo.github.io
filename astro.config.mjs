@@ -29,6 +29,15 @@ export default defineConfig({
       defaultProps: {
         showLineNumbers: true,
       },
+      styleOverrides: {
+        borderRadius: "16px",
+        borderWidth: "1px",
+        codeFontSize: "0.875rem",
+        uiFontSize: "0.8rem",
+        frames: {
+          inlineButtonForeground: "#d8d8dc",
+        },
+      },
     }),
     mdx(),
     robotsTxt(),

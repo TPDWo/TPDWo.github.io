@@ -16,9 +16,9 @@ export async function GET() {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      link: `/posts/${post.id}/`,
+      link: `/zh/posts/${post.id}/`,
       content: post.rendered ? post.rendered.html : post.data.description,
     })),
-    customData: "",
+    customData: "<language>zh-CN</language>",
   })
 }
