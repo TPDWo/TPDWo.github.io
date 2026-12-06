@@ -1249,9 +1249,10 @@ html.dark .cover-ph.ph-4 {
   top: 12px;
   left: 50%;
   z-index: 45;
-  width: min(1180px, calc(100vw - 24px));
+  width: max-content;
+  max-width: min(560px, calc(100vw - 48px));
   border: 1px solid var(--line);
-  border-radius: 44px;
+  border-radius: 55px;
   corner-shape: squircle;
   background: var(--paper);
   background: color-mix(in srgb, var(--paper) 62%, transparent);
@@ -1278,8 +1279,8 @@ html.dark .cover-ph.ph-4 {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  height: 44px;
-  padding: 0 24px;
+  height: 38px;
+  padding: 0 20px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
@@ -1293,6 +1294,10 @@ html.dark .cover-ph.ph-4 {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.cb-h3:empty {
+  display: none;
 }
 
 .cb-h3::before {
