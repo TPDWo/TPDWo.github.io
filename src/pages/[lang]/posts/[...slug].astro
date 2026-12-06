@@ -32,8 +32,6 @@ const related = (byTag.length ? byTag : all.filter((p) => p.id !== post.id)).sli
 )
 const relatedLabel = byTag.length ? "相关阅读" : "接着读"
 
-const toc = (headings ?? []).filter((h) => h.depth === 2 || h.depth === 3)
-const hasToc = toc.length > 1
 ---
 
 <Page
@@ -41,7 +39,7 @@ const hasToc = toc.length > 1
   description={post.data.description}
   ogImage={post.data.ogImage}
 >
-  <div class="article-layout" style={hasToc ? undefined : "grid-template-columns:minmax(0,720px);"}>
+  <div class="article-solo">
     <article>
       <header class="article-head">
         <div class="eyebrow">{post.data.tags?.[0] ?? "Essay"}</div>
@@ -52,21 +50,6 @@ const hasToc = toc.length > 1
           <span>{readingTime(post.body)} 分钟阅读</span>
         </div>
       </header>
-
-      {
-        hasToc && (
-          <details class="toc-inline">
-            <summary>目录</summary>
-            <ul>
-              {toc.map((h) => (
-                <li class={h.depth === 3 ? "d3" : "d2"}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )
-      }
 
       {
         post.data.heroImage && (
@@ -131,60 +114,6 @@ const hasToc = toc.length > 1
         </div>
       </footer>
     </article>
-
-    {
-      hasToc && (
-        <aside class="toc" aria-label="文章目录">
-          <div class="toc-label">On this page</div>
-          <ul id="toc-list">
-            {toc.map((h) => (
-              <li class={h.depth === 3 ? "d3" : "d2"}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )
-    }
   </div>
 </Page>
 
-<script is:inline>
-  ;(function () {
-    var links = document.querySelectorAll("#toc-list a")
-    if (!links.length) return
-
-    var targets = []
-    for (var i = 0; i < links.length; i++) {
-      var id = decodeURIComponent(links[i].getAttribute("href").slice(1))
-      var el = document.getElementById(id)
-      if (el) targets.push({ el: el, a: links[i] })
-    }
-
-    function sync() {
-      var pos = window.scrollY + 120
-      var current = targets[0]
-      for (var i = 0; i < targets.length; i++) {
-        if (targets[i].el.offsetTop <= pos) current = targets[i]
-      }
-      for (var j = 0; j < targets.length; j++) {
-        targets[j].a.classList.toggle("is-active", targets[j] === current)
-      }
-    }
-
-    window.addEventListener("scroll", sync, { passive: true })
-    sync()
-
-    for (var k = 0; k < links.length; k++) {
-      links[k].addEventListener("click", function (e) {
-        var id = decodeURIComponent(this.getAttribute("href").slice(1))
-        var el = document.getElementById(id)
-        if (!el) return
-        e.preventDefault()
-        var y = el.getBoundingClientRect().top + window.scrollY - 32
-        window.scrollTo({ top: y, behavior: "smooth" })
-        history.replaceState(null, "", "#" + id)
-      })
-    }
-  })()
-</script>

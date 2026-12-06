@@ -725,6 +725,11 @@ html.dark .cover-ph.ph-4 {
   padding-top: 6px;
 }
 
+/* 文章页通栏 */
+.article-solo {
+  padding-top: 6px;
+}
+
 /* 单栏页面（关于、友链） */
 .page-narrow {
   max-width: 720px;
@@ -761,7 +766,7 @@ html.dark .cover-ph.ph-4 {
 
 .article-title {
   margin: 14px 0 0;
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 700;
   line-height: 1.26;
   letter-spacing: -0.032em;
@@ -789,8 +794,8 @@ html.dark .cover-ph.ph-4 {
 }
 
 .prose-body {
-  font-size: 17.5px;
-  line-height: 1.92;
+  font-size: 18.5px;
+  line-height: 1.95;
   color: var(--text-soft);
   letter-spacing: 0.002em;
 }
@@ -807,7 +812,7 @@ html.dark .cover-ph.ph-4 {
 }
 
 .prose-body > p:first-of-type {
-  font-size: 18.5px;
+  font-size: 19.5px;
   line-height: 1.85;
   color: var(--text);
 }
@@ -821,7 +826,7 @@ html.dark .cover-ph.ph-4 {
 
 .prose-body h2 {
   margin-top: 2.4em;
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -0.02em;
@@ -1041,12 +1046,17 @@ html.dark .cover-ph.ph-4 {
 }
 
 .related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 28px;
   margin-top: 34px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
 .related-label {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -1640,6 +1650,10 @@ html.view-mobile .post-nav {
   .prose-body {
     font-size: 16.5px;
     line-height: 1.88;
+  }
+
+  .related {
+    grid-template-columns: 1fr;
   }
 
   .post-nav {
