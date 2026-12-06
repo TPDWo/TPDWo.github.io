@@ -9,10 +9,10 @@ export function getStaticPaths() {
 
 const posts = await getPostsByLocale("zh")
 const featured = posts[0]
-const latest = posts.slice(1, 3)
-const more = posts.slice(3, 6)
-const indexA = posts.slice(6, 9)
-const indexB = posts.slice(9, 13)
+const duo = posts.slice(1, 3)
+const trio = posts.slice(3, 6)
+const pair = posts.slice(6, 8)
+const last = posts.slice(8, 10)
 ---
 
 <Page>
@@ -51,7 +51,7 @@ const indexB = posts.slice(9, 13)
 
   <div class="post-grid row-duo">
     {
-      latest.map((post, i) => (
+      duo.map((post, i) => (
         <a
           class:list={["card", i === 0 && "card-wide"]}
           href={`/zh/posts/${post.id}/`}
@@ -74,68 +74,69 @@ const indexB = posts.slice(9, 13)
     }
   </div>
 
-  {
-    more.length > 0 && (
-      <section class="more-section">
-        <div class="section-head" style="margin-top:0">
-          <div>
-            <div class="eyebrow">More</div>
-            <h2 class="section-title">更多文章</h2>
-          </div>
-          <a class="link-more" href="/zh/archive/">
-            目录 →
-          </a>
-        </div>
-        <div class="post-grid">
-          {more.map((post) => (
-            <a class="card" href={`/zh/posts/${post.id}/`}>
-              <PostCover
-                src={post.data.heroImage}
-                title={post.data.title}
-                class="cover"
-                ratio="16 / 10"
-              />
-              <div class="body">
-                <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
-                <h2 class="headline">{post.data.title}</h2>
-                <div class="date">
-                  {cnDate(post.data.pubDate)} · {readingTime(post.body)} 分钟
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  {
-    indexA.length > 0 && (
-      <div class="tile-grid">
-        {indexA.map((post, i) => (
-          <a class="tile" href={`/zh/posts/${post.id}/`}>
-            <div class="tile-index">{String(i + 1).padStart(2, "0")}</div>
-            <h3 class="tile-title">{post.data.title}</h3>
-            <div class="tile-meta">
-              {post.data.tags?.[0] ?? "文章"} · {cnDate(post.data.pubDate)}
+  <div class="post-grid">
+    {
+      trio.map((post) => (
+        <a class="card" href={`/zh/posts/${post.id}/`}>
+          <PostCover
+            src={post.data.heroImage}
+            title={post.data.title}
+            class="cover"
+            ratio="16 / 10"
+          />
+          <div class="body">
+            <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
+            <h2 class="headline">{post.data.title}</h2>
+            <div class="date">
+              {cnDate(post.data.pubDate)} · {readingTime(post.body)} 分钟
             </div>
-          </a>
-        ))}
-      </div>
-    )
-  }
+          </div>
+        </a>
+      ))
+    }
+  </div>
 
-  {
-    indexB.length > 0 && (
-      <div class="tile-grid four">
-        {indexB.map((post, i) => (
-          <a class="tile" href={`/zh/posts/${post.id}/`}>
-            <div class="tile-index">{String(i + 4).padStart(2, "0")}</div>
-            <h3 class="tile-title">{post.data.title}</h3>
-            <div class="tile-meta">{cnDate(post.data.pubDate)}</div>
-          </a>
-        ))}
-      </div>
-    )
-  }
+  <div class="post-grid two">
+    {
+      pair.map((post) => (
+        <a class="card" href={`/zh/posts/${post.id}/`}>
+          <PostCover
+            src={post.data.heroImage}
+            title={post.data.title}
+            class="cover"
+            ratio="16 / 10"
+          />
+          <div class="body">
+            <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
+            <h2 class="headline">{post.data.title}</h2>
+            <p class="lede">{post.data.description}</p>
+            <div class="date">
+              {cnDate(post.data.pubDate)} · {readingTime(post.body)} 分钟
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="post-grid row-h">
+    {
+      last.map((post) => (
+        <a class="card" href={`/zh/posts/${post.id}/`}>
+          <PostCover
+            src={post.data.heroImage}
+            title={post.data.title}
+            class="cover"
+            ratio="4 / 3"
+          />
+          <div class="body">
+            <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>
+            <h2 class="headline">{post.data.title}</h2>
+            <p class="lede">{post.data.description}</p>
+            <div class="date">{cnDate(post.data.pubDate)}</div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
 </Page>
