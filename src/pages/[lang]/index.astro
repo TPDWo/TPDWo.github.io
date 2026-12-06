@@ -9,8 +9,8 @@ export function getStaticPaths() {
 
 const posts = await getPostsByLocale("zh")
 const featured = posts[0]
-const latest = posts.slice(1, 4)
-const more = posts.slice(4)
+const latest = posts.slice(1, 3)
+const more = posts.slice(3)
 ---
 
 <Page>
@@ -49,13 +49,16 @@ const more = posts.slice(4)
 
   <div class="post-grid">
     {
-      latest.map((post) => (
-        <a class="card" href={`/zh/posts/${post.id}/`}>
+      latest.map((post, i) => (
+        <a
+          class:list={["card", i === 0 && "card-wide"]}
+          href={`/zh/posts/${post.id}/`}
+        >
           <PostCover
             src={post.data.heroImage}
             title={post.data.title}
             class="cover"
-            ratio="16 / 10"
+            ratio={i === 0 ? "21 / 9" : "16 / 10"}
           />
           <div class="body">
             <div class="tag">{post.data.tags?.[0] ?? "文章"}</div>

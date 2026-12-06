@@ -15,10 +15,10 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 10px 30px -24px rgba(0, 0, 0, 0.22);
   --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 50px -30px rgba(0, 0, 0, 0.3);
   /* 圆角刻度：外壳 / 大块 / 卡片 / 小件，按 4 的倍数递进 */
-  --radius-shell: 38px;
-  --radius: 22px;
-  --radius-lg: 30px;
-  --radius-sm: 12px;
+  --radius-shell: 44px;
+  --radius: 26px;
+  --radius-lg: 34px;
+  --radius-sm: 14px;
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
@@ -484,8 +484,28 @@ html.dark .cover-ph.ph-4 {
   margin-top: 22px;
 }
 
+.post-grid .card {
+  display: flex;
+  flex-direction: column;
+}
+
 .post-grid .cover {
   aspect-ratio: 16 / 10;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.post-grid .card-wide {
+  grid-column: span 2;
+}
+
+.post-grid .card-wide .body {
+  padding: 22px 24px 24px;
+}
+
+.post-grid .card-wide .headline {
+  font-size: 21px;
+  letter-spacing: -0.018em;
 }
 
 .post-grid .body {
@@ -1362,7 +1382,11 @@ html.dark .cover-ph.ph-4 {
 
 @media (max-width: 900px) {
   .post-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-grid .card-wide {
+    grid-column: auto;
   }
 
   .more-grid {
@@ -1384,7 +1408,7 @@ html.dark .cover-ph.ph-4 {
   }
 
   .shell {
-    border-radius: 26px;
+    border-radius: 40px;
     padding: 0 18px;
   }
 
