@@ -76,7 +76,7 @@ npm run build
 
 只剩 Git。
 
-MinGit 2.56.1 便携版，50.2MB，镜像 5.5 秒下完，解压到 `D:\My\tools\git`，PATH 加上 `cmd`、`mingw64\bin`、`usr\bin`、`ucrt64\bin`。它自带 Git Credential Manager，第一次推送会弹 GitHub 登录。
+MinGit 2.56.1 便携版，50.2MB，镜像 5.5 秒下完，解压到 `D:\My\tools\git`，PATH 加上 `cmd`、`mingw64\bin`、`usr\bin`、`ucrt64\bin`。它自带 Git Credential Manager——本来打算用它登录 GitHub。
 
 然后撞上了今天最硬的一堵墙：
 
@@ -113,7 +113,39 @@ git read-tree FETCH_HEAD
 
 `git status` 显示 `## main...origin/main`，干净。HEAD 是 `44c9108`，和线上一致。
 
-现在的配置是：**fetch 走 ghproxy 镜像，push 仍然指向 github.com**。这样拉取不会被重置，推送走官方、由 GCM 负责登录。代价是历史文件是“按需拉取”的——点开旧版本文件时才会去镜像取那一块。对这个只有几十 MB 的仓库，够用。
+推倒是能推了，但 GCM 的登录卡在 SSL：
+
+```
+info: please complete authentication in your browser...
+fatal: The SSL connection could not be established
+```
+
+后来才反应过来：这台机器的浏览器走的是本地代理 `127.0.0.1:7897`，而 Git 和 GCM 默认直连。把 `http.proxy` 指过去之后，`git ls-remote` 立刻通了；但 push 的 TLS 握手仍然时好时坏，GCM 的 OAuth 也依旧连不上。
+
+最后换了一条完全不依赖 HTTPS 的路：SSH。
+
+```
+ssh-keygen -t ed25519 -C "windows-doubao"
+# 把 ~/.ssh/id_ed25519.pub 加进 GitHub
+```
+
+GitHub 的 22 端口在这条网络上不通，但 `ssh.github.com:443` 是通的，所以 `~/.ssh/config` 里加几行：
+
+```
+Host github.com
+  HostName ssh.github.com
+  Port 443
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+```
+
+`ssh -T git@github.com` 返回 `Hi TPDWo!` 的那一刻，今天的部署才算真正打通。remote 改成 `git@github.com:TPDWo/TPDWo.github.io.git`，push 一次过：
+
+```
+44c9108..654dda1  main -> main
+```
+
+回头看，今天在“怎么把 commit 送出去”这件事上试了三种方案：直连 HTTPS、ghproxy 镜像、SSH 443。前两个都卡在传输层，最后起作用的是最老的那个。
 
 ## 今天的发布流程
 
@@ -133,7 +165,9 @@ curl -s "https://api.github.com/repos/TPDWo/TPDWo.github.io/actions/runs?per_pag
 
 ## 几条经验
 
-**镜像不是万能的。** ZIP 能下，不代表 git 的 smart HTTP 能通；同一个域名，换协议、换端点，结果可能完全不同。今天最后解决问题的是 `--filter=blob:none`，不是换一个更快的代理。
+**镜像不是万能的。** ZIP 能下，不代表 git 的 smart HTTP 能通；同一个域名，换协议、换端点，结果可能完全不同。把 fetch 拉下来的是 `--filter=blob:none`，把 push 送出去的是 SSH。
+
+**先看浏览器怎么上网。** 浏览器能打开 GitHub，不代表命令行能——Edge 走本地代理 7897，Git 默认直连。`http.proxy` 一配，很多“网络玄学”就消失了。
 
 **锁文件是底线。** `npm install` 前后比一次 `package-lock.json` 的哈希，能省掉以后“为什么线上构建和我本地不一样”的半夜排查。
 
