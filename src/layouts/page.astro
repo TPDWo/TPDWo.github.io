@@ -79,17 +79,34 @@ const navItems = [
     <script is:inline>
       // 视图模式：自动（响应式）/ 桌面版 / 手机版
       ;(function () {
+        // 判断是否本来就处在手持小屏：手机上「手机版」应与「自动」完全一致
+        var HANDHELD = Math.min(screen.width, screen.height) <= 500
+        var meta = document.getElementById("viewport-meta")
+
+        function applyViewport(mode) {
+          if (!meta) return
+          if (mode === "desktop") {
+            meta.setAttribute("content", "width=1200")
+          } else if (mode === "mobile" && !HANDHELD) {
+            // 大屏上强制 430px 宽，模拟手机
+            meta.setAttribute("content", "width=430")
+          } else {
+            meta.setAttribute("content", "width=device-width, initial-scale=1")
+          }
+        }
+
         var view = localStorage.getItem("view") || "auto"
         if (view !== "desktop" && view !== "mobile") view = "auto"
-        var meta = document.getElementById("viewport-meta")
         if (view === "desktop") {
           document.documentElement.classList.add("view-desktop")
-          if (meta) meta.setAttribute("content", "width=1200")
-        } else if (view === "mobile") {
+        } else if (view === "mobile" && !HANDHELD) {
+          // 手机上不强制手机版样式：此时「手机版」＝「自动」
           document.documentElement.classList.add("view-mobile")
-          if (meta) meta.setAttribute("content", "width=430")
         }
         document.documentElement.dataset.view = view
+        applyViewport(view)
+        window.__applyViewport = applyViewport
+        window.__HANDHELD = HANDHELD
       })()
     </script>
   </head>
@@ -347,7 +364,10 @@ const navItems = [
           function paintView(mode) {
             root.dataset.view = mode
             root.classList.toggle("view-desktop", mode === "desktop")
-            root.classList.toggle("view-mobile", mode === "mobile")
+            root.classList.toggle(
+              "view-mobile",
+              mode === "mobile" && !window.__HANDHELD,
+            )
             for (var i = 0; i < viewIcons.length; i++) {
               viewIcons[i].classList.toggle("is-on", viewIcons[i].dataset.icon === mode)
             }

@@ -1646,6 +1646,15 @@ html.view-mobile {
     margin: 0 auto;
     padding: 12px;
   }
+
+  /* 本来就在手机上：与「自动」保持一致，不做额外收窄 */
+  @media (max-width: 500px) {
+    body {
+      max-width: none;
+      margin: 0;
+      padding: 12px;
+    }
+  }
 }
 
 /* ---------- 响应式 ---------- */
