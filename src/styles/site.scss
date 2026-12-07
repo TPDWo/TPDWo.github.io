@@ -241,6 +241,11 @@ html.dark .shell {
   position: relative;
 }
 
+/* 视图切换按钮：暂时隐藏，结构与逻辑全部保留，想恢复删掉这一条即可 */
+.view-toggle {
+  display: none;
+}
+
 .theme-toggle .icon,
 .view-toggle .icon {
   position: absolute;
