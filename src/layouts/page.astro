@@ -7,9 +7,16 @@ interface Props {
   description?: string
   ogImage?: string
   noindex?: boolean
+  readingProgress?: boolean
 }
 
-const { title, description, ogImage, noindex } = Astro.props
+const {
+  title,
+  description,
+  ogImage,
+  noindex,
+  readingProgress = false,
+} = Astro.props
 
 const siteName = zh.siteName
 const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · ${zh.meta.slogan}`
@@ -88,7 +95,9 @@ const navItems = [
   </head>
 
   <body>
-    <div class="progress" id="progress" aria-hidden="true"><i></i><b></b></div>
+    {readingProgress && (
+      <div class="progress" id="progress" aria-hidden="true"><i></i><b></b></div>
+    )}
 
     <div class="shell">
       <header class="site-header">

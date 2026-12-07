@@ -38,6 +38,7 @@ const relatedLabel = byTag.length ? "相关阅读" : "接着读"
   title={post.data.title}
   description={post.data.description}
   ogImage={post.data.ogImage ?? `/og/${post.id}.png`}
+  readingProgress={true}
 >
   <div class="chapter-bar" aria-hidden="true">
     <div class="cb-inner">
