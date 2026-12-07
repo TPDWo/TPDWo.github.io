@@ -79,9 +79,26 @@ const navItems = [
     <script is:inline>
       // 视图模式：自动（响应式）/ 桌面版 / 手机版
       ;(function () {
+        var root = document.documentElement
         // 判断是否本来就处在手持小屏：手机上「手机版」应与「自动」完全一致
         var HANDHELD = Math.min(screen.width, screen.height) <= 500
         var meta = document.getElementById("viewport-meta")
+
+        // 浏览器自己「请求桌面网站」时的识别：
+        // 1) 屏幕是手机，但 UA 已经变成桌面（iOS Safari、安卓 Chrome 都会这么干）
+        // 2) 屏幕是手机，但布局宽度已经被浏览器放大到 760 以上
+        function browserWantsDesktop() {
+          if (!HANDHELD) return false
+          var ua = navigator.userAgent || ""
+          var deskUA =
+            /(Macintosh|Windows NT|X11|CrOS)/.test(ua) &&
+            !/(Android|iPhone|iPad|iPod)/.test(ua)
+          // iOS 上桌面模式即使 UA 没变，platform 也会变成 MacIntel 且保留触摸点
+          var padLike =
+            navigator.platform === "MacIntel" &&
+            (navigator.maxTouchPoints || 0) > 1
+          return deskUA || padLike || window.innerWidth >= 760
+        }
 
         function applyViewport(mode) {
           if (!meta) return
@@ -98,14 +115,17 @@ const navItems = [
 
         var view = localStorage.getItem("view") || "auto"
         if (view !== "desktop" && view !== "mobile") view = "auto"
-        if (view === "desktop") {
-          document.documentElement.classList.add("view-desktop")
+
+        // 站点内的手动选择优先；选「自动」时，跟随浏览器的桌面网站请求
+        var forceDesktop = view === "desktop" || (view === "auto" && browserWantsDesktop())
+        if (forceDesktop) {
+          root.classList.add("view-desktop")
         } else if (view === "mobile" && !HANDHELD) {
           // 手机上不强制手机版样式：此时「手机版」＝「自动」
-          document.documentElement.classList.add("view-mobile")
+          root.classList.add("view-mobile")
         }
-        document.documentElement.dataset.view = view
-        applyViewport(view)
+        root.dataset.view = forceDesktop && view === "auto" ? "desktop" : view
+        applyViewport(forceDesktop ? "desktop" : view)
         window.__applyViewport = applyViewport
         window.__HANDHELD = HANDHELD
 
