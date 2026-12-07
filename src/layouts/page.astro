@@ -86,6 +86,7 @@ const navItems = [
         function applyViewport(mode) {
           if (!meta) return
           if (mode === "desktop") {
+            // 桌面版：布局宽固定 1200，手机浏览器自己按屏幕缩放至整页可见
             meta.setAttribute("content", "width=1200")
           } else if (mode === "mobile" && !HANDHELD) {
             // 大屏上强制 430px 宽，模拟手机
@@ -107,6 +108,13 @@ const navItems = [
         applyViewport(view)
         window.__applyViewport = applyViewport
         window.__HANDHELD = HANDHELD
+
+        // 切视图时带了 ?v= 参数，落地后抹掉，保持地址干净
+        if (location.search.indexOf("v=") !== -1) {
+          try {
+            history.replaceState(null, "", location.pathname + location.hash)
+          } catch (e) {}
+        }
       })()
     </script>
   </head>
@@ -395,8 +403,9 @@ const navItems = [
             localStorage.setItem("view", next)
             sessionStorage.setItem("view-scroll", String(window.scrollY || 0))
             paintView(next)
-            // 视口宽度只能靠 meta 重新加载才可靠（尤其 iOS）
-            location.reload()
+            // 换视图必须是一次真正的导航：reload 会沿用上一次的页面缩放，
+            // 手机上切到桌面版就会停在放大状态。带一个参数强制新文档，落地后再抹掉。
+            location.replace(location.pathname + "?v=" + next)
           })
         }
 
