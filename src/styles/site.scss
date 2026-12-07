@@ -246,6 +246,11 @@ html.dark .shell {
   display: none;
 }
 
+/* 深浅色切换按钮：同样只隐藏、不删除，主题继续跟随系统 */
+.theme-toggle {
+  display: none;
+}
+
 .theme-toggle .icon,
 .view-toggle .icon {
   position: absolute;
