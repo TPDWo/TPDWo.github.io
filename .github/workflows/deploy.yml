@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,64 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find changed daily posts
+        id: changed
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+            HEAD="${{ github.event.pull_request.head.sha }}"
+            FILES=$(git diff --name-only --diff-filter=AM "$BASE" "$HEAD" -- 'src/content/posts/daily-*.md' || true)
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'src/content/posts/daily-*.md' || true)
+          else
+            FILES=""
+          fi
+          {
+            echo "files<<EOF"
+            echo "$FILES"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          if [ -n "$FILES" ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            echo "Changed daily posts:"
+            echo "$FILES"
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No changed daily posts to validate."
+          fi
+
+      - name: Set up Python
+        if: steps.changed.outputs.has_files == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        if: steps.changed.outputs.has_files == 'true'
+        run: pip install --quiet pillow
+
+      - name: Run check_article.py on changed daily posts
+        if: steps.changed.outputs.has_files == 'true'
+        shell: bash
+        run: |
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            echo "::group::Checking $f"
+            python3 scripts/check_article.py "$f"
+            echo "::endgroup::"
+          done <<< "${{ steps.changed.outputs.files }}"
+
   build:
+    needs: validate-posts
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,6 +86,7 @@ jobs:
           node-version: 22
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
