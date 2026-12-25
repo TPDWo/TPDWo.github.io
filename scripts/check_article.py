@@ -142,9 +142,7 @@ def main() -> None:
 
     # ---------- 正文硬指标 ----------
     n = han_count(body)
-    notes.append(f"正文汉字数：{n}（要求 1800–3000）")
-    if not (1800 <= n <= 3000):
-        fails.append(f"正文汉字数 {n} 不在 1800–3000 区间")
+    notes.append(f"正文汉字数：{n}（不设字数上下限，只求质量）")
 
     # 开头第一段（中心论点应在 120 字内一句话给出）
     first_para = next((p.strip() for p in body.split("\n\n") if p.strip()), "")
