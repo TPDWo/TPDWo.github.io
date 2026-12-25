@@ -1,0 +1,36 @@
+name: Auto-merge daily post PRs
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'daily/')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Merge validated daily PR and trigger deploy
+        shell: bash
+        run: |
+          PR_NUMBER=$(gh pr list -R "$REPO" --head "$HEAD_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open PR found for branch $HEAD_BRANCH; nothing to merge."
+            exit 0
+          fi
+          echo "Merging validated PR #$PR_NUMBER ($HEAD_BRANCH)..."
+          gh pr merge "$PR_NUMBER" -R "$REPO" --squash --delete-branch
+          echo "Triggering Deploy to GitHub Pages on main..."
+          gh workflow run deploy.yml -R "$REPO" --ref main
